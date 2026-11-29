@@ -177,7 +177,8 @@ export function imageObjectJsonLd(photo: Photo, caption?: string) {
     width: photo.width,
     height: photo.height,
     caption: caption ?? photo.alt,
-    description: photo.alt,
+    // Description seulement si elle dit autre chose que la légende (sinon ≈ 100 octets en double par photo et par page).
+    ...(caption && caption !== photo.alt ? { description: photo.alt } : {}),
     ...(photo.exif?.date ? { dateCreated: photo.exif.date } : {}),
     creator: own ? { "@id": BUSINESS_ID() } : { "@type": "Person", name: photo.credit!.name, url: photo.credit!.url },
     ...(own

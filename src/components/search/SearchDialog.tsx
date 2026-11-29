@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { ArrowRight, ArrowUpRight, Close, Search } from "@/components/ui/Icons";
+import { ThumbImage } from "@/components/ui/ThumbImage";
 import { useAnimatedDialog } from "@/hooks/useAnimatedDialog";
 import { SEARCH_TYPE_PLURAL, SEARCH_TYPES, searchItems, type SearchItem, type SearchType } from "@/lib/search";
 import { publicPath } from "@/lib/utils";
@@ -402,7 +403,7 @@ function Tile({ entry, id, active, onHover, onSelect }: ItemProps) {
             <Image src={publicPath(item.thumb.src)} alt="" width={48} height={48} unoptimized className="h-[68%] w-[68%] object-contain" />
           </span>
         ) : item.thumb ? (
-          <Image src={item.thumb.src} alt="" fill sizes="(min-width: 640px) 180px, 45vw" className={`object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] ${active ? "scale-105" : ""}`} />
+          <ThumbImage src={item.thumb.src} sizes="(min-width: 640px) 180px, 45vw" className={`object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] ${active ? "scale-105" : ""}`} />
         ) : null}
         <span aria-hidden className="scrim-bottom absolute inset-0" />
       </span>

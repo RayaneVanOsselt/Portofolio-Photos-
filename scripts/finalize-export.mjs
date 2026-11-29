@@ -15,7 +15,7 @@
  */
 import { existsSync } from "node:fs";
 import { readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, relative, sep } from "node:path";
 import sharp from "sharp";
 
 const OUT = join(process.cwd(), "out");
@@ -67,6 +67,26 @@ for (const file of files) {
 // Fichier interne du pipeline photo (réglages d'encodage) : inutile en ligne.
 await rm(join(OUT, "_photos", ".pipeline.json"), { force: true });
 
+/*
+ * Fichiers jamais lus en ligne (29/11/2026, ≈ −9 Mo) :
+ *   - __next._full.txt : copie identique de index.txt que Next.js écrit pour chaque page ;
+ *     le navigateur lit index.txt (navigation) et les autres __next.*.txt (préchargement),
+ *     jamais celle-ci (vérifié dans le code de Next.js 16.3) ;
+ *   - .pipeline.json des vidéos, .DS_Store, Icon, .gitkeep : fichiers techniques ;
+ *   - public/images/** : photos sources des pages (portrait…), recopiées par Next.js mais
+ *     jamais affichées — les pages n'utilisent que leurs versions AVIF / WebP (_photos/).
+ */
+const UNUSED = /(^|\/)(__next\._full\.txt|\.pipeline\.json|\.DS_Store|Icon\r?|\.gitkeep)$/;
+const SOURCE_IMAGE = /^images\/.+\.(jpe?g|png|webp|avif|tiff?)$/i;
+let pruned = 0;
+for (const file of await walk(OUT)) {
+  const path = relative(OUT, file).split(sep).join("/");
+  if (UNUSED.test(path) || SOURCE_IMAGE.test(path)) {
+    await rm(file);
+    pruned += 1;
+  }
+}
+
 // Le site est déjà compilé : GitHub Pages ne doit pas le retraiter avec Jekyll.
 await writeFile(join(OUT, ".nojekyll"), "");
 
@@ -75,5 +95,5 @@ const LIMIT = 1024 * 1024 * 1024;
 const total = (await Promise.all((await walk(OUT)).map((file) => stat(file)))).reduce((sum, s) => sum + s.size, 0);
 const mb = (bytes) => `${(bytes / 1024 / 1024).toFixed(0)} Mo`;
 
-console.log(`✓ Export finalisé : ${renamed} image(s) de partage et icône(s) nommées, ${updated} fichier(s) mis à jour — site publié : ${mb(total)} sur 1 024 Mo.`);
+console.log(`✓ Export finalisé : ${renamed} image(s) de partage et icône(s) nommées, ${updated} fichier(s) mis à jour, ${pruned} fichier(s) inutiles retirés — site publié : ${mb(total)} sur 1 024 Mo.`);
 if (total > LIMIT) console.warn(`⚠ Le site dépasse la limite de 1 Go de GitHub Pages (${mb(total)}) : la publication risque d'échouer. Voir README, « Poids du site ».`);
