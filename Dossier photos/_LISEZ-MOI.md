@@ -15,7 +15,7 @@
 
 Les versions web (AVIF, WebP, JPEG à télécharger) sont fabriquées automatiquement dans `public/_photos/` : ne pas y toucher.
 
-## Sommaire — 26 albums · 1133 photos
+## Sommaire — 27 albums · 1263 photos
 
 Chaque ligne : le dossier du match → le nombre de photos → l'album sur le site (https://rayvocaptures0808.be).
 
@@ -89,3 +89,7 @@ Chaque ligne : le dossier du match → le nombre de photos → l'album sur le si
   - `2026-10-03 Union SG B vs RWDM` — 55 photos → https://rayvocaptures0808.be/albums/rwdm/2026-2027/03-10-2026-union-sg-b-rwdm/
   - `2026-09-12 RWDM vs Charleroi B` — 58 photos → https://rayvocaptures0808.be/albums/rwdm/2026-2027/12-09-2026-rwdm-charleroi-b/
   - `2026-08-29 RWDM vs Flénu` — 53 photos → https://rayvocaptures0808.be/albums/rwdm/2026-2027/29-08-2026-rwdm-flenu/
+
+**Charleroi** — dossier `Charleroi/`
+- Women A
+  - `2026-11-28 Charleroi Women A vs Union Women A` — 130 photos → https://rayvocaptures0808.be/albums/charleroi/women-a/28-11-2026-charleroi-women-a-union-women-a/

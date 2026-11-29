@@ -105,7 +105,7 @@ Les matchs sont **triés automatiquement par date**, du plus récent au plus anc
 | --- | --- | --- |
 | Affichage | AVIF 320 · 640 · 1080 · 1600 px | qualité croissante avec la taille (50 → 57), couleurs en 4:2:0 ; ~30 % plus léger que le WebP. Écrans Retina ou très larges : le JPEG à télécharger (2048 px) s'affiche à la place, même définition (pas d'AVIF 2048 : −120 Mo) |
 | Repli | WebP 320 px | navigateurs sans AVIF (~3 % des visiteurs) ; au-delà de 320 px, ces navigateurs reçoivent le JPEG à télécharger (plus fin). WebP 640 et 1080 px en plus pour une galerie non téléchargeable |
-| Téléchargement | JPEG 2048 px, qualité 82 (mozjpeg), sRGB | nom propre : `rayvo-captures0808-2026-10-18-daring-h1-oree-h1-07.jpg` ; auteur et copyright inscrits ; sert aussi de grande image sur les écrans Retina et d'image pour Google |
+| Téléchargement | JPEG 2048 px, qualité 78 (mozjpeg), sRGB | nom propre : `rayvo-captures0808-2026-10-18-daring-h1-oree-h1-07.jpg` ; auteur et copyright inscrits ; sert aussi de grande image sur les écrans Retina et d'image pour Google |
 
 Aucune métadonnée privée n'est publiée (ni GPS, ni numéro de série du boîtier) ; les réglages de prise de vue (boîtier, objectif, focale, ouverture, vitesse, ISO) sont affichés dans la visionneuse. Le traitement est **incrémental** : une photo dont le contenu n'a pas changé n'est jamais réencodée (y compris sur GitHub, grâce au cache de la publication), et les fichiers générés d'une photo retirée sont supprimés. Le script signale aussi les fichiers illisibles, les formats non pris en charge (RAW, HEIC : exportez en JPEG) et les doublons, et affiche la **place restante** sur GitHub Pages, en nombre de photos (voir « Poids du site », §10).
 

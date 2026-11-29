@@ -8,6 +8,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { SectionLabel, SectionStamp } from "@/components/ui/SectionLabel";
 import { getAccessCodeIndex, getGalleryEntries, getGalleryFilters } from "@/lib/gallery-index";
 import { getAlbums, getCategories } from "@/lib/albums";
+import { normalize } from "@/lib/search";
 import { siteConfig } from "@/config/site";
 import { inArea, pageMetadata } from "@/lib/seo";
 
@@ -29,8 +30,15 @@ const STEPS = [
 /** Accès aux photos : le parcours de celles et ceux qui cherchent leurs images. */
 export default function GalleriesPage() {
   const entries = getGalleryEntries();
-  // Suggestions : les équipes des derniers matchs, puis des catégories.
-  const suggestions = [...new Set([...getAlbums().slice(0, 3).flatMap((a) => (a.match ? [a.match.away] : [])), ...getCategories().map((c) => c.title)])].slice(0, 6);
+  // Suggestions : les équipes des derniers matchs, puis des catégories — sans doublon
+  // (« Gantoise » n'est pas proposé à côté de « La Gantoise »).
+  const candidates = [...getAlbums().slice(0, 3).flatMap((a) => (a.match ? [a.match.away] : [])), ...getCategories().map((c) => c.title)];
+  const suggestions = candidates
+    .filter((name, i) => {
+      const n = normalize(name);
+      return candidates.findIndex((other) => normalize(other) === n) === i && !candidates.some((other) => normalize(other) !== n && ` ${normalize(other)} `.includes(` ${n} `));
+    })
+    .slice(0, 6);
 
   return (
     <>

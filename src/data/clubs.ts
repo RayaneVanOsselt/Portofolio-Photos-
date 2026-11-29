@@ -19,6 +19,8 @@ export const clubs = {
   leopold: { name: "Léopold", aliases: ["Leopold", "Leo"] },
   "louvain-la-neuve": { name: "Louvain-la-Neuve" },
   rwdm: { name: "RWDM" },
+  // Logo détouré le 29/11/2026 depuis le fichier fourni (fond zébré retiré).
+  charleroi: { name: "Charleroi", aliases: ["Sporting Charleroi", "Sporting de Charleroi", "RCSC"] },
   "uccle-sport": { name: "Uccle Sport", aliases: ["Royal Uccle Sport"] },
   "waterloo-ducks": { name: "Waterloo Ducks", aliases: ["Waterloo"] },
   "white-star": { name: "White Star" },

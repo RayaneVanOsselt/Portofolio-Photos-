@@ -1,4 +1,10 @@
 {
+  "charleroi": {
+    "src": "/logos/charleroi.webp",
+    "png": "/logos/charleroi.png",
+    "width": 195,
+    "height": 256
+  },
   "daring": {
     "src": "/logos/daring.webp",
     "png": "/logos/daring.png",

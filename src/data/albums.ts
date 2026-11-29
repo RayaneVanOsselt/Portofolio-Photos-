@@ -434,7 +434,8 @@ export const albumTree: CategoryInput[] = [
           {
             slug: "12-09-2026-rwdm-charleroi-b",
             date: "2026-09-12",
-            match: { home: "RWDM", away: "Charleroi B" },
+            // Pas de logo : rien n'indique de quel club de Charleroi il s'agit (Sporting ou un autre).
+            match: { home: "RWDM", away: "Charleroi B", awayClub: null },
             source: "RWDM/Saison 2026-2027/2026-09-12 RWDM vs Charleroi B",
             cover: "IMG_5957.jpg",
             featured: true,
@@ -445,6 +446,30 @@ export const albumTree: CategoryInput[] = [
             match: { home: "RWDM", away: "Flénu" },
             source: "RWDM/Saison 2026-2027/2026-08-29 RWDM vs Flénu",
             cover: "IMG_5093.jpg",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    // Football, après le RWDM : le Sporting de Charleroi, équipe féminine A.
+    slug: "charleroi",
+    title: "Charleroi",
+    sport: "football",
+    club: "charleroi",
+    children: [
+      {
+        slug: "women-a",
+        title: "Women A",
+        albums: [
+          {
+            // Date donnée par le photographe (les photos exportées n'ont plus de date EXIF). Compteur de
+            // l'appareil repassé de IMG_9999 à IMG_0001 pendant le match : IMG_0xxx renommées IMG_1xxxx.
+            slug: "28-11-2026-charleroi-women-a-union-women-a",
+            date: "2026-11-28",
+            match: { home: "Charleroi Women A", away: "Union Women A" },
+            source: "Charleroi/Women A/2026-11-28 Charleroi Women A vs Union Women A",
+            cover: "IMG_9983.jpg",
           },
         ],
       },

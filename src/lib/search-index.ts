@@ -1,13 +1,40 @@
+import { clubs } from "@/data/clubs";
 import { services } from "@/data/services";
-import { albumCrests, categoryContext, getAlbums, getAllCategories, SPORT_LABEL } from "@/lib/albums";
+import { albumCrests, categoryContext, getAlbums, getAllCategories, getCategories, SPORT_LABEL } from "@/lib/albums";
 import type { SearchItem } from "@/lib/search";
-import type { Album, Category } from "@/lib/types";
+import type { Album, Category, Crest } from "@/lib/types";
 import { dateKeywords, formatDate } from "@/lib/utils";
+
+/**
+ * Mots qu'un visiteur tape à la place de ceux du site (« Charleroi femmes » pour
+ * « Charleroi Women A », « foot » pour « football »). Ajoutés aux mots-clés quand
+ * le mot de gauche y figure (mot entier, accents et majuscules indifférents).
+ */
+const SYNONYMS: [RegExp, string][] = [
+  [/\b(women|dames|feminines?)\b/i, "femmes féminines dames women filles"],
+  [/\b(men|messieurs|hommes)\b/i, "hommes messieurs men garçons"],
+  [/\bu\d{2}/i, "jeunes jeunesse youth"],
+  [/\bfootball\b/i, "foot soccer"],
+  [/\bhockey\b/i, "hockey sur gazon field hockey"],
+];
+const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+function withSynonyms(text: string) {
+  const extra = SYNONYMS.filter(([pattern]) => pattern.test(plain(text))).map(([, words]) => words);
+  return extra.length ? `${text} ${extra.join(" ")}` : text;
+}
+
+/** Autres noms d'un club (src/data/clubs.ts) : « Sporting Charleroi », « RCSC »… */
+const clubNames = (crest: Crest | null | undefined) => {
+  if (!crest) return [];
+  const club: { name: string; aliases?: string[] } = clubs[crest.id];
+  return [club.name, ...(club.aliases ?? [])];
+};
 
 /** Tout ce qu'un visiteur peut taper pour retrouver un album. */
 export function albumKeywords(album: Album) {
   const { category } = album;
-  return [
+  const words = [
     SPORT_LABEL[category.sport],
     categoryContext(category),
     category.fullTitle,
@@ -18,11 +45,14 @@ export function albumKeywords(album: Album) {
     ...(album.match
       ? [album.match.home, album.match.away, album.match.homeShort, album.match.awayShort, album.match.level, ...album.match.original, album.match.competition, album.match.round, "match", album.match.score?.join("-")]
       : []),
+    ...albumCrests(album).flatMap(clubNames),
+    ...clubNames(category.crest),
     album.location,
     dateKeywords(album.date),
   ]
     .filter(Boolean)
     .join(" ");
+  return withSynonyms(words);
 }
 
 /** Vignette : la couverture, sinon le logo du club ou de la compétition. */
@@ -54,7 +84,7 @@ export function buildSearchIndex(): SearchItem[] {
       title: category.fullTitle,
       href: category.href,
       context: category.parent ? category.parent.title : category.kicker,
-      keywords: `${SPORT_LABEL[category.sport]} ${category.crest?.name ?? ""} ${category.children.map((c) => c.title).join(" ")} albums matchs`,
+      keywords: withSynonyms(`${SPORT_LABEL[category.sport]} ${clubNames(category.crest).join(" ")} ${category.children.map((c) => c.title).join(" ")} albums matchs`),
       thumb: thumbOf(category.cover, category.crest),
       count: category.photoCount,
     });
@@ -73,7 +103,17 @@ export function buildSearchIndex(): SearchItem[] {
   items.push(
     { type: "Page", title: "Albums", href: "/albums", context: "Tous les clubs, compétitions et matchs", keywords: "albums galeries photos matchs clubs compétitions portfolio" },
     { type: "Page", title: "Retrouver mes photos", href: "/galeries", context: "Recherche par équipe, match ou date", keywords: "mes photos match récupérer télécharger code accès client galeries" },
-    { type: "Page", title: "Football — archive des matchs", href: "/football", context: "Matchs, clubs, saisons", keywords: "football foot soccer matchday archive matchs rwdm" },
+    {
+      type: "Page",
+      title: "Football — archive des matchs",
+      href: "/football",
+      context: "Matchs, clubs, saisons",
+      // Les clubs de foot du site (RWDM, Charleroi…), tenus à jour depuis src/data/albums.ts.
+      keywords: `football foot soccer matchday archive matchs ${getCategories()
+        .filter((c) => c.sport === "football")
+        .flatMap((c) => [c.title, ...clubNames(c.crest), ...c.children.map((child) => child.title)])
+        .join(" ")}`,
+    },
     { type: "Page", title: "Sélection", href: "/selection", context: "Les meilleures photos", keywords: "sélection best of meilleures photos portfolio coups de cœur" },
     { type: "Page", title: "À propos", href: "/about", context: "Rayane, le photographe", keywords: "about biographie rayane van osselt photographe approche valeurs" },
     { type: "Page", title: "Services", href: "/services", context: "Prestations", keywords: "offres prestations devis" },

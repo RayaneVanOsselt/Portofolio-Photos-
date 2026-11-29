@@ -88,10 +88,11 @@ const WEBP = [
  */
 const WEBP_MAX_WITH_DOWNLOAD = 320;
 /**
- * JPEG à télécharger : qualité 82 (mozjpeg), sans différence visible à 2048 px et
- * toujours plus fin que l'AVIF affiché ; ~18 % plus léger qu'en qualité 86 (23/10/2026).
+ * JPEG à télécharger : qualité 78 (mozjpeg), choisie le 29/11/2026 pour gagner de la place
+ * (≈ −14 % contre la qualité 82, mesuré sur 40 photos : 37,3 dB au lieu de 37,9 dB, écart
+ * très difficile à voir à 2048 px). Historique : 86 → 82 le 23/10/2026 (−18 %), 82 → 78.
  */
-const DOWNLOAD_QUALITY = 82;
+const DOWNLOAD_QUALITY = 78;
 /**
  * Petites photos (côté le plus long ≤ 1 280 px, ex. un export Lightroom en 1 024 px) :
  * affichées agrandies sur les grands écrans, la moindre perte se voit. Leur AVIF pleine
