@@ -19,11 +19,11 @@ export const LARGE_MEDIA = "(min-width: 641px) and (min-resolution: 1.51dppx), (
 /** L'AVIF s'arrête avant la pleine définition de la photo, et un JPEG pleine définition existe. */
 export const avifCapped = (photo: Pick<Photo, "width" | "download">) => Boolean(photo.download) && photo.width > AVIF_WIDTHS.at(-1)!;
 /**
- * Photo téléchargeable : WebP jusqu'à 640 px seulement. Au-delà, le repli des
- * navigateurs sans AVIF (~5 % des visiteurs) est le JPEG à télécharger, déjà
- * publié et plus fin (2048 px) : ~110 Ko de moins par photo. Même règle dans le script.
+ * Photo téléchargeable : WebP 320 px seulement. Au-delà, le repli des navigateurs sans
+ * AVIF (~3 % des visiteurs) est le JPEG à télécharger, déjà publié et plus fin (2048 px).
+ * WebP 640 retirée le 29/11/2026 : −52 Mo sur le site. Même règle dans le script.
  */
-export const WEBP_MAX_WITH_DOWNLOAD = 640;
+export const WEBP_MAX_WITH_DOWNLOAD = 320;
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const LOCAL = /^\/images\/.+\.(jpe?g|png|webp|avif|tiff?)$/i;

@@ -8,9 +8,9 @@
  *   - public/images/** : photos des pages (site/home, site/about…) et anciens albums.
  *
  * Pour chaque photo, dans public/_photos/ (généré, non commité) :
- *   - AFFICHAGE : AVIF en 4 largeurs (320 → 1600 px) + WebP en repli (320 → 640 px ;
- *     1080 px si la galerie n'est pas téléchargeable, sinon c'est le JPEG à télécharger
- *     qui sert de grand repli), sans aucune métadonnée (ni boîtier, ni GPS) ;
+ *   - AFFICHAGE : AVIF en 4 largeurs (320 → 1600 px) + WebP en repli (320 px ;
+ *     640 et 1080 px si la galerie n'est pas téléchargeable, sinon c'est le JPEG à
+ *     télécharger qui sert de grand repli), sans aucune métadonnée (ni boîtier, ni GPS) ;
  *   - TÉLÉCHARGEMENT (galeries autorisées, voir src/lib/downloads.ts) : JPEG haute
  *     qualité, profil sRGB, auteur et copyright, nom propre
  *     (rayvo-captures0808-2026-05-23-daring-h1-namur-h1-07.jpg).
@@ -81,11 +81,12 @@ const WEBP = [
   { width: 1080, quality: 80 },
 ];
 /**
- * Galerie téléchargeable : WebP jusqu'à 640 px seulement. Au-delà, les navigateurs
- * sans AVIF (~5 % des visiteurs) reçoivent le JPEG à télécharger, déjà publié et plus
- * fin : ~110 Ko de moins par photo. Même règle côté site (src/lib/photo-sources.ts).
+ * Galerie téléchargeable : WebP 320 px seulement (petit repli des vignettes). Au-delà, les
+ * navigateurs sans AVIF (~3 % des visiteurs, iPhone d'avant iOS 16…) reçoivent le JPEG à
+ * télécharger, déjà publié et plus fin. WebP 640 retirée le 29/11/2026 (−52 Mo, aucun
+ * réencodage) ; WebP 1080 retirée le 17/10/2026. Même règle côté site (src/lib/photo-sources.ts).
  */
-const WEBP_MAX_WITH_DOWNLOAD = 640;
+const WEBP_MAX_WITH_DOWNLOAD = 320;
 /**
  * JPEG à télécharger : qualité 82 (mozjpeg), sans différence visible à 2048 px et
  * toujours plus fin que l'AVIF affiché ; ~18 % plus léger qu'en qualité 86 (23/10/2026).
