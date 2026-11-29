@@ -1,12 +1,11 @@
 "use client";
 
 /**
- * Chargeur des composants `next/image` restants (vignettes de recherche…),
- * référencé dans next.config.ts. Les photos principales passent par
- * <PhotoPicture> (AVIF + repli WebP) ; ici, le WebP suffit pour de petites vignettes.
+ * Chargeur des composants `next/image` restants (logos, servis tels quels),
+ * référencé dans next.config.ts. Les photos passent par <PhotoPicture> et les
+ * vignettes par <ThumbImage> (AVIF + repli WebP) ; ce chargeur n'est qu'un filet.
  *
- * - Vos photos (/images/…) : la plus petite version WebP (320 ou 640 px, produites
- *   pour toutes les photos) qui couvre la largeur demandée.
+ * - Vos photos (/images/…) : la WebP 320 px, seule produite pour toutes les photos.
  * - Photos temporaires Unsplash : leur CDN redimensionne et convertit lui-même.
  * - Autres fichiers (SVG…) : servis tels quels.
  */

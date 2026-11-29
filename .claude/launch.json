@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "--port", "3808"],
       "port": 3808
+    },
+    {
+      "name": "portfolio-export",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve-export.cjs"],
+      "port": 3809
     }
   ]
 }

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
 import { Camera, Clock, Images, PageIcon } from "@/components/ui/Icons";
+import { ThumbImage } from "@/components/ui/ThumbImage";
 import { matchRanges, type SearchItem } from "@/lib/search";
 import { publicPath } from "@/lib/utils";
 
@@ -39,7 +40,7 @@ export function Thumb({ item, recent, size = "size-14", sizes = "64px" }: { item
   if (item.thumb) {
     return (
       <span className={`relative ${size} shrink-0 overflow-hidden rounded-[var(--radius-sm)]`} style={{ backgroundColor: item.thumb.color }}>
-        <Image src={item.thumb.src} alt="" fill sizes={sizes} className="object-cover" />
+        <ThumbImage src={item.thumb.src} sizes={sizes} className="object-cover" />
       </span>
     );
   }
