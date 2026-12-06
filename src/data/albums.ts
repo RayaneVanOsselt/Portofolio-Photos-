@@ -136,16 +136,14 @@ export const albumTree: CategoryInput[] = [
         title: "Saison 2026-2027",
         albums: [
           {
-            // Dossier déposé « Indoor 06-12-2026 » ; date lue dans les photos (EXIF : samedi 5/12,
-            // 13 h 08 → 15 h 20), comme pour les dossiers datés du jour de l'export.
-            // Écussons lus sur les maillots : Royal Uccle Sport et Royal Racing Club de Bruxelles
-            // (13 h 08 → 13 h 50), puis Royal Léopold Club (14 h 08 → 15 h 04) contre une équipe
-            // en noir et jaune (écusson « TH » couronné) dont le nom reste à confirmer.
+            // Dossier déposé « Indoor 06-12-2026 » ; date confirmée par Rayane le 06/12/2026 :
+            // samedi 5 décembre (EXIF 13 h 08 → 15 h 20). Chapitres : Royal Uccle Sport face au
+            // Royal Racing Club de Bruxelles, puis Royal Léopold Club. Aucune autre équipe à nommer.
             slug: "05-12-2026-journee-indoor",
             date: "2026-12-05",
             title: "Journée indoor",
             event: "Journée indoor",
-            description: "Hockey en salle féminin : Uccle Sport face au Racing, puis Léopold, dans la même salle. Deux rencontres, deux chapitres.",
+            description: "Hockey en salle féminin, le même après-midi : Uccle Sport face au Racing, puis Léopold. Deux chapitres.",
             teams: ["Uccle Sport", "Royal Uccle Sport", "Racing", "Royal Racing Club de Bruxelles", "Léopold", "Royal Léopold Club", "indoor", "hockey en salle", "zaalhockey"],
             source: "Indoor Season/Saison 2026-2027/2026-12-05 Journée indoor",
             cover: "IMG_0768.jpg",
