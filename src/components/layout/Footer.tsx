@@ -114,7 +114,7 @@ export function Footer() {
               {groups.map((group) => {
                 const many = group.categories.length > 6;
                 return (
-                  <div key={group.sport} className={many ? "col-span-2" : undefined}>
+                  <div key={group.key} className={many ? "col-span-2" : undefined}>
                     {group.href ? (
                       <Link href={group.href} className="link-underline t-mono text-taupe hover:text-linen">
                         {group.label} →
@@ -213,12 +213,12 @@ export function Footer() {
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <Link href="/privacy" className="link-underline hover:text-linen">
+              <Link href="/privacy" className="link-underline inline-block py-1 hover:text-linen">
                 Confidentialité
               </Link>
             </li>
             <li>
-              <Link href="/legal" className="link-underline hover:text-linen">
+              <Link href="/legal" className="link-underline inline-block py-1 hover:text-linen">
                 Mentions légales
               </Link>
             </li>

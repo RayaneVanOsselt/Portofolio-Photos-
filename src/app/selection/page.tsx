@@ -7,7 +7,7 @@ import { ArrowLink } from "@/components/ui/Button";
 import { CreditNote } from "@/components/ui/CreditNote";
 import { SectionStamp } from "@/components/ui/SectionLabel";
 import { siteConfig } from "@/config/site";
-import { categoryContext, getAlbums, getSelection, SPORT_NAME } from "@/lib/albums";
+import { categoryContext, disciplineName, getAlbums, getSelection } from "@/lib/albums";
 import { absoluteUrl, inArea, pageMetadata, photoUrl } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
@@ -26,7 +26,7 @@ export const metadata: Metadata = pageMetadata({
  */
 export default function SelectionPage() {
   const albums = [...new Set(picks.map((p) => p.album))];
-  const sports = [...new Set(albums.map((a) => SPORT_NAME[a.category.sport]))];
+  const sports = [...new Set(albums.map((a) => disciplineName(a.category)))];
 
   return (
     <>

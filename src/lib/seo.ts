@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getSocialLinks, siteConfig } from "@/config/site";
 import { services } from "@/data/services";
-import { categoryContext, SPORT_LABEL } from "@/lib/albums";
+import { categoryContext, disciplineLabel, disciplineName } from "@/lib/albums";
 import { fallbackPath, isLocalPhoto } from "@/lib/photo-sources";
 import type { Album, Category, Photo, Video } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
@@ -18,7 +18,7 @@ export const inArea = areaPhrase ? ` ${areaPhrase}` : "";
 export const homeTitle = `Photographe sportif${inArea} — hockey, rugby & football`;
 
 export function sportLabel(category: Category) {
-  return SPORT_LABEL[category.sport];
+  return disciplineLabel(category);
 }
 
 /* ------------------------------------------------------------- metadata */
@@ -121,7 +121,7 @@ export function businessJsonLd() {
     image: absoluteUrl("/opengraph-image.jpg"),
     slogan: siteConfig.tagline,
     founder: { "@type": "Person", name: `${siteConfig.owner.firstName} ${siteConfig.owner.lastName}`, jobTitle: "Photographe sportif" },
-    knowsAbout: ["Photographie sportive", "Hockey sur gazon", "Rugby", "Football", "Photographie de match", "Portrait d'équipe"],
+    knowsAbout: ["Photographie sportive", "Photographie événementielle", "Hockey sur gazon", "Hockey en salle", "Football", "Rugby", "Photographie de match", "Portrait d'équipe"],
     ...(email ? { email } : {}),
     ...(phone ? { telephone: phone } : {}),
     ...(siteConfig.seo.areaServed.length
@@ -239,7 +239,8 @@ export function albumJsonLd(album: Album) {
  * sont déclarées : équipes (sans présumer qui reçoit), date, lieu, compétition.
  */
 function sportsEventJsonLd(album: Album) {
-  const sport = { football: "Football", hockey: "Hockey sur gazon", rugby: "Rugby" }[album.category.sport];
+  // « Hockey sur gazon », « Hockey en salle », « Football »…
+  const sport = disciplineLabel(album.category).replace(/^./, (c) => c.toUpperCase());
   const match = album.match;
   const competition = match?.competition ?? (album.category.parent ? categoryContext(album.category) : null);
   return {
@@ -332,7 +333,7 @@ export function videoSitemapEntry(video: Video) {
 
 /** « Daring H1 — albums photo hockey » · « FIH Pro League Femmes — albums photo hockey » */
 export function categoryTitle(category: Category) {
-  const short = { hockey: "hockey", rugby: "rugby", football: "football" }[category.sport];
+  const short = disciplineName(category).toLowerCase();
   return `${category.fullTitle} — albums photo ${short}`;
 }
 
@@ -360,7 +361,11 @@ export function albumTitle(album: Album) {
   const crest = album.category.crest;
   const root = album.category.parent ? album.category.parent : album.category;
   const named = title.includes(plainText(root.title)) || (crest !== null && title.includes(plainText(crest.name.split(" ")[0])));
-  return `${album.title}${named ? "" : ` · ${album.category.fullTitle}`} — Photos du match`;
+  // Hockey en salle : la discipline parle mieux que « Indoor Season Saison 2026-2027 ».
+  const indoor = album.category.season === "indoor";
+  const context = indoor ? disciplineName(album.category) : album.category.fullTitle;
+  const suffix = album.event === "Match" ? "Photos du match" : "Photos";
+  return `${album.title}${named && !indoor ? "" : ` · ${context}`} — ${suffix}`;
 }
 
 /** Description factuelle d'un album : équipes, date, catégorie, lieu, nombre de photos. */

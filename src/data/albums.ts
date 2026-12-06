@@ -27,7 +27,7 @@
  * « : » ni « / » (interdits sous Windows), pas d'espace en fin de nom.
  *
  * Facultatif : `location` (lieu), `description`, `cover` (fichier de couverture),
- * `featured: true` (mise en avant sur l'accueil), `match.score`, `match.competition`,
+ * `featured: true` (album phare, sans effet visible pour l'instant), `match.score`, `match.competition`,
  * `match.round`, `downloadEnabled`. Rien n'est affiché tant que ce n'est pas renseigné.
  * Le logo de chaque équipe est reconnu automatiquement (voir src/data/clubs.ts).
  *
@@ -36,6 +36,15 @@
  * (`children`) peuvent être imbriquées sur autant de niveaux que nécessaire —
  * ex. Club → Saison → Compétition → Match. Menu, pages, recherche, plan du site
  * et images de partage sont générés automatiquement.
+ * `sport` : "hockey", "football", "rugby", "basketball", "other-sports", "concerts",
+ * "events", "brands" ou "portraits" — une catégorie n'apparaît qu'avec des photos.
+ *
+ * ─── Hockey : Outdoor Season / Indoor Season ──────────────────────────────
+ * Le hockey sur gazon est la saison par défaut. Hockey en salle : `season: "indoor"`
+ * sur la catégorie (hérité par ses sous-catégories), ex. la catégorie « Indoor Season »
+ * (slug hockey-indoor) → Saison 2026-2027 → albums. Photos rangées dans
+ * « Dossier photos/Indoor Season/Saison 2026-2027/<date> <titre>/ ». La page /hockey,
+ * le menu (« Hockey · Indoor ») et les textes alternatifs (« hockey en salle ») suivent.
  *
  * ─── Un match sous deux clubs ──────────────────────────────────────────────
  * Un album est rangé dans une seule catégorie (son adresse). Pour le montrer aussi
@@ -105,6 +114,43 @@ export const albumTree: CategoryInput[] = [
             cover: "pays-bas/IMG_3202.jpg",
             featured: true,
             chapters: NATIONS,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    // Hockey en salle — Indoor Season. Une sous-catégorie par saison : la suivante s'ajoute
+    // à côté (« Saison 2027-2028 »), chaque journée ou match indoor dans `albums`.
+    // Dossiers : « Dossier photos/Indoor Season/Saison 2026-2027/AAAA-MM-JJ … ».
+    // Un club peut aussi avoir sa propre équipe indoor : `season: "indoor"` sur sa sous-catégorie.
+    slug: "hockey-indoor",
+    title: "Indoor Season",
+    kicker: "Hockey · En salle",
+    intro: "Le hockey en salle, l'hiver : un terrain plus petit, un jeu plus rapide, des actions qui s'enchaînent à quelques mètres de l'objectif.",
+    sport: "hockey",
+    season: "indoor",
+    children: [
+      {
+        slug: "2026-2027",
+        title: "Saison 2026-2027",
+        albums: [
+          {
+            // Dossier déposé « Indoor 06-12-2026 » ; date confirmée par Rayane le 06/12/2026 :
+            // samedi 5 décembre (EXIF 13 h 08 → 15 h 20). Chapitres : Royal Uccle Sport face au
+            // Royal Racing Club de Bruxelles, puis Royal Léopold Club. Aucune autre équipe à nommer.
+            slug: "05-12-2026-journee-indoor",
+            date: "2026-12-05",
+            title: "Journée indoor",
+            event: "Journée indoor",
+            description: "Hockey en salle féminin, le même après-midi : Uccle Sport face au Racing, puis Léopold. Deux chapitres.",
+            teams: ["Uccle Sport", "Royal Uccle Sport", "Racing", "Royal Racing Club de Bruxelles", "Léopold", "Royal Léopold Club", "indoor", "hockey en salle", "zaalhockey"],
+            source: "Indoor Season/Saison 2026-2027/2026-12-05 Journée indoor",
+            cover: "IMG_0768.jpg",
+            chapters: {
+              "uccle-sport-vs-racing": { title: "Uccle Sport vs Racing" },
+              leopold: { title: "Léopold" },
+            },
           },
         ],
       },

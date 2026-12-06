@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { siteConfig } from "@/config/site";
 import manifestJson from "@/data/video-manifest.json";
 import { videos as videoInputs } from "@/data/videos";
-import { albumCrests, categoryContext, crestOf, getAllAlbums, SPORT_NAME } from "@/lib/albums";
+import { albumCrests, categoryContext, crestOf, disciplineName, getAllAlbums, SPORT_NAME } from "@/lib/albums";
 import type { Album, UpcomingVideo, Video, VideoInput } from "@/lib/types";
 import { publicPath } from "@/lib/utils";
 
@@ -71,7 +71,7 @@ function describeVideo(input: VideoInput): UpcomingVideo {
     title: input.title,
     date: input.date,
     description: input.description,
-    sport: sport ? SPORT_NAME[sport] : null,
+    sport: album ? disciplineName(album.category) : sport ? SPORT_NAME[sport] : null,
     crests: album ? albumCrests(album) : club ? [club] : [],
     album: album && !album.private ? { title: album.title, href: album.href, context: categoryContext(album.category), photoCount: album.photos.length } : null,
   };

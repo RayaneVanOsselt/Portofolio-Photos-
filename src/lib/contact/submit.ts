@@ -6,8 +6,10 @@
  *    fournies au build (variables du dépôt GitHub, voir README « Formulaire de contact ») :
  *    NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID et
  *    NEXT_PUBLIC_EMAILJS_PUBLIC_KEY. Variables envoyées au modèle d'e-mail :
- *    {{title}} {{name}} {{email}} {{phone}} {{project_type}} {{project_date}}
- *    {{budget}} {{message}} {{time}}.
+ *    {{title}} {{name}} {{email}} {{phone}} {{organization}} {{project_type}}
+ *    {{project_date}} {{location}} {{budget}} {{message}} {{time}}.
+ *    Club / organisation et lieu sont aussi recopiés en tête de {{message}} : ils
+ *    arrivent même avec un ancien modèle d'e-mail qui ne les affiche pas encore.
  * 2. Web3Forms (https://web3forms.com) — ancien réglage, toujours accepté :
  *    NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY.
  *
@@ -37,6 +39,9 @@ export async function submitContact(v: ContactValues): Promise<SubmitResult> {
   const name = `${v.firstName} ${v.lastName}`.trim();
   const type = projectTypeLabel(v.projectType);
   const subject = `Nouvelle demande — ${type} — ${name}`.slice(0, 180);
+  // Club / organisation et lieu, en tête du message (lisibles avec n'importe quel modèle d'e-mail).
+  const context = [v.organization && `Club / organisation : ${v.organization}`, v.location && `Lieu : ${v.location}`].filter(Boolean).join("\n");
+  const message = context ? `${context}\n\n${v.message}` : v.message;
 
   if (!useEmailJs && !WEB3FORMS_KEY) {
     if (process.env.NODE_ENV !== "production") {
@@ -63,10 +68,12 @@ export async function submitContact(v: ContactValues): Promise<SubmitResult> {
             email: v.email,
             reply_to: v.email,
             phone: v.phone || "—",
+            organization: v.organization || "—",
             project_type: type,
             project_date: v.projectDate || "—",
+            location: v.location || "—",
             budget: v.budget || "—",
-            message: v.message,
+            message,
             time: new Date().toLocaleString("fr-BE", { timeZone: "Europe/Brussels" }),
             site: siteConfig.name,
           },
@@ -92,8 +99,10 @@ export async function submitContact(v: ContactValues): Promise<SubmitResult> {
         Nom: name,
         "E-mail": v.email,
         Téléphone: v.phone || "—",
+        "Club / organisation": v.organization || "—",
         "Type de projet": type,
         "Date du projet": v.projectDate || "—",
+        Lieu: v.location || "—",
         Budget: v.budget || "—",
         Message: v.message,
       }),

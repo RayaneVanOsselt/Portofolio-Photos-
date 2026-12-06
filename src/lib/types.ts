@@ -22,7 +22,16 @@ export type Photo = {
   download?: { url: string; filename: string; bytes: number };
 };
 
-export type Sport = "hockey" | "rugby" | "football";
+/**
+ * Discipline d'une catégorie (le champ s'appelle `sport` pour l'historique).
+ * Les sports couverts aujourd'hui, puis les univers prévus pour la suite : une
+ * discipline sans catégorie n'apparaît nulle part (ni menu, ni page, ni recherche).
+ * Pour ouvrir un univers, il suffit d'une catégorie avec `sport: "concerts"`, etc.
+ */
+export type Sport = "hockey" | "football" | "rugby" | "basketball" | "other-sports" | "concerts" | "events" | "brands" | "portraits";
+
+/** Saison du hockey : sur gazon (`outdoor`, par défaut) ou en salle (`indoor`). */
+export type Season = "outdoor" | "indoor";
 
 /* ------------------------------------------------------------------ clubs */
 
@@ -64,6 +73,11 @@ export type CategoryInput = {
   intro?: string;
   /** Sport — hérité de la catégorie parente s'il n'est pas précisé. */
   sport?: Sport;
+  /**
+   * Hockey : `indoor` pour le hockey en salle (Indoor Season) — hérité par les
+   * sous-catégories. Par défaut `outdoor` (hockey sur gazon).
+   */
+  season?: Season;
   /** Club ou compétition dont le logo illustre la catégorie — hérité de la catégorie parente. */
   club?: ClubId;
   /** Les albums (matchs) de la catégorie, dans n'importe quel ordre : le site les trie par date. */
@@ -88,6 +102,8 @@ export type Category = {
   kicker: string;
   intro?: string;
   sport: Sport;
+  /** Outdoor (gazon) ou indoor (salle) — résolu, hérité de la catégorie parente. */
+  season: Season;
   /** Chemin depuis /albums, ex. ["fih-pro-league", "femmes"]. */
   path: string[];
   href: string;
@@ -179,7 +195,11 @@ export type AlbumInput = {
   teams?: string[];
   /** Fichier de la photo de couverture (« 12-but.jpg ») ; par défaut la première photo. */
   cover?: string;
-  /** Mise en avant sur l'accueil (une fois les photos ajoutées). */
+  /**
+   * Album phare. Sans effet visible depuis la refonte de l'accueil (06/12/2026 : la
+   * FIH Pro League est mise en avant par `homeContent.spotlight`) ; gardé pour une
+   * future mise en avant (page d'événement, newsletter…).
+   */
   featured?: boolean;
   /**
    * Album privé : absent des listes, de la recherche et du plan du site.

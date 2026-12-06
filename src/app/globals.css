@@ -21,7 +21,7 @@
   --color-linen: #e7e7d8; /* Satin Linen — texte principal, filets */
   --color-linen-soft: #d9d9c8; /* tampons de section (un ton en dessous) */
   --color-taupe: #afac96; /* Taupe Gray — texte secondaire */
-  --color-ash: #8f8d7b; /* aide, texte de faible emphase (4.6:1) */
+  --color-ash: #969482; /* aide, texte de faible emphase (≥ 4.5:1 sur tous les fonds sombres, y compris #272825) */
   --color-flamingo: #eb642b; /* LA couleur signal */
   --color-tango: #ed762f; /* survol du signal */
   --color-jaffa: #f09235; /* lueur du signal (dégradé du bloc orange) */
@@ -168,6 +168,15 @@
     font-size: var(--text-h1);
     line-height: 0.9;
     letter-spacing: -0.02em;
+  }
+  /* Accroche de l'accueil : quatre lignes courtes. La taille suit la largeur de la
+     colonne (conteneur @container du Hero) : le mot le plus long, « IMMORTALISER »,
+     mesure 9,74 em — à 10cqi il tient toujours entier, du téléphone de 320 px à
+     l'écran large (plafond 7,5rem). Mesuré le 06/12/2026. */
+  .t-hero {
+    font-size: min(7.5rem, 10cqi);
+    line-height: 0.88;
+    hyphens: manual;
   }
 
   /* Tampon de section : monospace, capitales, respiration de 0.2em */
@@ -1103,13 +1112,20 @@ dialog::backdrop {
   color: transparent;
   -webkit-text-stroke: 1px rgb(231 231 216 / 0.5);
 }
+.marquee-ghost {
+  color: rgb(231 231 216 / 0.12);
+}
+.marquee-outline::before,
+.marquee-ghost::before {
+  content: attr(data-text);
+}
 @keyframes marquee {
   to {
     transform: translate3d(-50%, 0, 0);
   }
 }
 
-/* --- Bandeau « Ils m'ont fait confiance » (logos des clubs) ------------- */
+/* --- Bandeau « Sur le terrain » (logos des clubs photographiés) ---------- */
 .marquee-mask {
   overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);

@@ -22,7 +22,7 @@ export default function NotFound() {
         </p>
         <h1 className="t-display mt-6 text-linen">
           <span className="line-mask">
-            <span style={{ "--delay": "150ms" } as React.CSSProperties}>Hors</span>
+            <span style={{ "--delay": "150ms" } as React.CSSProperties}>Hors </span>
           </span>
           <span className="line-mask">
             <span style={{ "--delay": "260ms" } as React.CSSProperties} className="text-taupe">

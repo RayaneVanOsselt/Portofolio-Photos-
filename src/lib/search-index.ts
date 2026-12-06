@@ -1,6 +1,6 @@
 import { clubs } from "@/data/clubs";
 import { services } from "@/data/services";
-import { albumCrests, categoryContext, getAlbums, getAllCategories, getCategories, SPORT_LABEL } from "@/lib/albums";
+import { albumCrests, categoryContext, disciplineLabel, getAlbums, getAllCategories, getCategories } from "@/lib/albums";
 import type { SearchItem } from "@/lib/search";
 import type { Album, Category, Crest } from "@/lib/types";
 import { dateKeywords, formatDate } from "@/lib/utils";
@@ -15,7 +15,8 @@ const SYNONYMS: [RegExp, string][] = [
   [/\b(men|messieurs|hommes)\b/i, "hommes messieurs men garçons"],
   [/\bu\d{2}/i, "jeunes jeunesse youth"],
   [/\bfootball\b/i, "foot soccer"],
-  [/\bhockey\b/i, "hockey sur gazon field hockey"],
+  [/\bhockey sur gazon\b/i, "field hockey outdoor"],
+  [/\b(hockey en salle|indoor)\b/i, "hockey en salle indoor zaalhockey salle"],
 ];
 const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
@@ -35,7 +36,7 @@ const clubNames = (crest: Crest | null | undefined) => {
 export function albumKeywords(album: Album) {
   const { category } = album;
   const words = [
-    SPORT_LABEL[category.sport],
+    disciplineLabel(category),
     categoryContext(category),
     category.fullTitle,
     category.kicker,
@@ -84,7 +85,7 @@ export function buildSearchIndex(): SearchItem[] {
       title: category.fullTitle,
       href: category.href,
       context: category.parent ? category.parent.title : category.kicker,
-      keywords: withSynonyms(`${SPORT_LABEL[category.sport]} ${clubNames(category.crest).join(" ")} ${category.children.map((c) => c.title).join(" ")} albums matchs`),
+      keywords: withSynonyms(`${disciplineLabel(category)} ${clubNames(category.crest).join(" ")} ${category.children.map((c) => c.title).join(" ")} albums matchs`),
       thumb: thumbOf(category.cover, category.crest),
       count: category.photoCount,
     });
@@ -112,6 +113,16 @@ export function buildSearchIndex(): SearchItem[] {
       keywords: `football foot soccer matchday archive matchs ${getCategories()
         .filter((c) => c.sport === "football")
         .flatMap((c) => [c.title, ...clubNames(c.crest), ...c.children.map((child) => child.title)])
+        .join(" ")}`,
+    },
+    {
+      type: "Page",
+      title: "Hockey — Outdoor & Indoor",
+      href: "/hockey",
+      context: "Gazon et salle, tous les clubs",
+      keywords: `hockey sur gazon hockey en salle indoor outdoor zaalhockey field hockey ${getCategories()
+        .filter((c) => c.sport === "hockey")
+        .flatMap((c) => [c.title, ...clubNames(c.crest)])
         .join(" ")}`,
     },
     { type: "Page", title: "Sélection", href: "/selection", context: "Les meilleures photos", keywords: "sélection best of meilleures photos portfolio coups de cœur" },

@@ -11,7 +11,7 @@ import { PhotoImage } from "@/components/ui/PhotoImage";
 import { SectionStamp } from "@/components/ui/SectionLabel";
 import { AlbumVideo } from "@/components/videos/AlbumVideo";
 import { siteConfig } from "@/config/site";
-import { categoryContext, SPORT_NAME, teamShort } from "@/lib/albums";
+import { categoryContext, disciplineName, teamShort } from "@/lib/albums";
 import { downloadFolderName } from "@/lib/downloads";
 import type { Album, Crest, Video } from "@/lib/types";
 import { formatDate, pad } from "@/lib/utils";
@@ -57,7 +57,7 @@ export function AlbumView({ album, crumbs, video }: { album: Album; crumbs: Crum
               {category.crest ? <ClubCrest crest={category.crest} size={52} eager /> : null}
               <span className="min-w-0">
                 <span className="block t-mono text-ash">
-                  {SPORT_NAME[category.sport]} · {album.event}
+                  {disciplineName(category)} · {album.event}
                 </span>
                 <span className="mt-1 block text-[clamp(1.125rem,1rem+0.6vw,1.5rem)] leading-tight font-medium tracking-[-0.015em] text-linen">
                   <span className="link-underline">{categoryContext(category)}</span>

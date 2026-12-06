@@ -39,7 +39,7 @@ export default function PrivacyPage() {
               <p>Le site ne collecte des données personnelles que lorsque vous utilisez le formulaire de contact :</p>
               <ul>
                 <li>nom, prénom et adresse e-mail ;</li>
-                <li>téléphone, date et budget du projet (facultatifs) ;</li>
+                <li>téléphone, club ou organisation, date, lieu et budget du projet (facultatifs) ;</li>
                 <li>type de projet et contenu de votre message.</li>
               </ul>
               <p>Aucun compte utilisateur, aucun outil de mesure d&apos;audience et aucun cookie publicitaire ne sont utilisés.</p>

@@ -15,7 +15,7 @@
 
 Les versions web (AVIF, WebP, JPEG à télécharger) sont fabriquées automatiquement dans `public/_photos/` : ne pas y toucher.
 
-## Sommaire — 27 albums · 1263 photos
+## Sommaire — 28 albums · 1339 photos
 
 Chaque ligne : le dossier du match → le nombre de photos → l'album sur le site (https://rayvocaptures0808.be).
 
@@ -27,6 +27,10 @@ Chaque ligne : le dossier du match → le nombre de photos → l'album sur le si
   - `2026-06-27 Pays-Bas vs Australie` — 37 photos → https://rayvocaptures0808.be/albums/fih-pro-league/femmes/27-06-2026-pays-bas-australie-women/
 - Hommes
   - `2026-06-27 Belgique vs Pays-Bas` — 67 photos, 2 chapitres → https://rayvocaptures0808.be/albums/fih-pro-league/hommes/27-06-2026-belgique-pays-bas-men/
+
+**Indoor Season** — dossier `Indoor Season/`
+- Saison 2026-2027
+  - `2026-12-05 Journée indoor` — 76 photos, 2 chapitres → https://rayvocaptures0808.be/albums/hockey-indoor/2026-2027/05-12-2026-journee-indoor/
 
 **Daring** — dossier `Daring/`
 - Dames 1

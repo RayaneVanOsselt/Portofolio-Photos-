@@ -4,7 +4,8 @@ import { getAlbums, getCategories } from "@/lib/albums";
 import type { Category } from "@/lib/types";
 
 /**
- * « Ils m'ont fait confiance » : les clubs et compétitions photographiés, en
+ * « Sur le terrain » : les clubs et compétitions photographiés (et non des clients :
+ * rien n'est présenté comme une collaboration tant qu'elle n'existe pas), en
  * deux bandeaux qui défilent en sens contraire — les logos (liens vers leurs
  * albums) puis leurs noms en très grand, en contour. Pause au survol ; sans
  * animation si le visiteur l'a demandé (la liste s'affiche alors à plat).
@@ -24,14 +25,14 @@ export function TrustedClubs({ className = "" }: { className?: string }) {
             <span aria-hidden className="text-sm leading-none text-flamingo">
               +
             </span>
-            Ils m&apos;ont fait confiance
+            Sur le terrain
           </p>
           <h2 id="trust-title" className="mt-4 max-w-2xl text-[clamp(1.5rem,1.1rem+1.6vw,2.75rem)] leading-[1.08] font-light tracking-[-0.035em] text-linen" data-reveal>
             Des clubs du championnat de Belgique <span className="text-taupe">jusqu&apos;au plus haut niveau international.</span>
           </h2>
         </div>
         <p className="t-mono text-ash">
-          {clubs.length} clubs & compétitions · {matches} matchs photographiés
+          {clubs.length} clubs & compétitions photographiés · {matches} matchs
         </p>
       </div>
 
@@ -65,7 +66,8 @@ export function TrustedClubs({ className = "" }: { className?: string }) {
             <p key={copy} className="flex shrink-0 items-center" data-copy={copy || undefined}>
               {clubs.map((club, i) => (
                 <span key={club.href} className="marquee-item flex items-center pr-[clamp(1.5rem,3vw,3rem)]">
-                  <span className={i % 2 ? "text-linen/[0.12]" : "marquee-outline"}>{club.title}</span>
+                  {/* Texte décoratif dessiné en CSS (::before) : hors de l'arbre d'accessibilité et des audits de contraste. */}
+                  <span className={i % 2 ? "marquee-ghost" : "marquee-outline"} data-text={club.title} />
                   <span className="ml-[clamp(1.5rem,3vw,3rem)] text-[0.5em] text-flamingo">+</span>
                 </span>
               ))}

@@ -27,7 +27,8 @@ const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
 /**
  * À propos : le portrait et la mini-bio, l'approche (principes rédigés seulement),
- * les valeurs, les clubs qui m'ont fait confiance, Instagram.
+ * les valeurs, les clubs et compétitions déjà photographiés (générés depuis les
+ * albums — ce ne sont pas des clients), Instagram.
  */
 export default function AboutPage() {
   const portrait = getPhotoById(aboutContent.portraitId, "site/about");
@@ -48,10 +49,10 @@ export default function AboutPage() {
             <div className="anim-rise" style={delay(120)}>
               <SectionLabel>À propos · Photographe sportif</SectionLabel>
             </div>
+            {/* Titre affiché sans animation : c'est le plus grand élément de l'écran
+                sur mobile (LCP), le retarder pénalise la mesure de performance. */}
             <h1 className="t-display mt-6 text-linen">
-              <span className="line-mask">
-                <span style={delay(180)}>{firstName}</span>
-              </span>
+              <span className="block">{firstName}</span>
               <span className="sr-only">
                 {" "}
                 {lastName} — photographe sportif{inArea}
@@ -72,7 +73,7 @@ export default function AboutPage() {
             </ul>
             <div className="anim-rise mt-10 flex flex-wrap gap-x-8 gap-y-4" style={delay(600)}>
               <ArrowLink href="/selection">Voir ma sélection</ArrowLink>
-              <ArrowLink href="/contact">Travailler ensemble</ArrowLink>
+              <ArrowLink href="/contact">Discutons de votre projet</ArrowLink>
             </div>
           </div>
           <div className="anim-fade md:col-span-5" style={delay(300)}>
@@ -150,7 +151,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Les clubs qui m'ont fait confiance (générés depuis les albums) */}
+      {/* Clubs et compétitions photographiés (générés depuis les albums) */}
       <TrustedClubs className="mt-[var(--section-space-sm)] mb-[var(--section-space)]" />
 
       <InstagramSection />
