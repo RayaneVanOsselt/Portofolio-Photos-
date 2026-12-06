@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
-import { getCategoryTrail, SPORT_NAME } from "@/lib/albums";
+import { disciplineName, getCategoryTrail } from "@/lib/albums";
 import type { Album } from "@/lib/types";
 import { formatDateShort, pad } from "@/lib/utils";
 
 /**
  * Le « billet de match » : la signature visuelle du site. Une carte en verre
- * (angles 20px, filet de lin), un itinéraire « compétition → équipe », des
+ * (angles 20px, filet de lin), un itinéraire « équipe vs équipe » (ou « catégorie →
+ * rubrique » pour un album sans match), des
  * champs comme sur un billet et un code-barres décoratif propre à chaque album.
  */
 export function MatchTicket({
@@ -31,7 +32,8 @@ export function MatchTicket({
     match?.score
       ? { label: "Score", value: `${match.score[0]}—${match.score[1]}` }
       : { label: "Photos", value: album.photos.length ? pad(album.photos.length) : "À venir" },
-    { label: "Catégorie", value: trail.at(-1)!.title },
+    // Album sans match (journée, tournoi…) : ses chapitres plutôt qu'une catégorie déjà affichée au-dessus.
+    !match && album.chapters.length > 1 ? { label: "Chapitres", value: pad(album.chapters.length) } : { label: "Catégorie", value: trail.at(-1)!.title },
     ...(album.location ? [{ label: "Lieu", value: album.location }] : []),
   ];
 
@@ -44,13 +46,13 @@ export function MatchTicket({
           </span>
           {label}
         </p>
-        <p className="t-mono text-ash">{SPORT_NAME[album.category.sport]}</p>
+        <p className="t-mono text-ash">{disciplineName(album.category)}</p>
       </div>
 
       {/* Itinéraire */}
       <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-6 md:px-7">
         <div className="min-w-0">
-          <p className="t-mono text-ash">{match ? "Équipe" : "Origine"}</p>
+          <p className="t-mono text-ash">{match ? "Équipe" : "Catégorie"}</p>
           <p className="mt-1 line-clamp-2 text-[0.8125rem] leading-tight font-medium tracking-[0.04em] text-linen uppercase">{from}</p>
         </div>
         <span aria-hidden className="flex items-center gap-1.5 text-flamingo">
@@ -59,7 +61,7 @@ export function MatchTicket({
           <span className="h-px w-4 bg-line-strong md:w-6" />
         </span>
         <div className="min-w-0 text-right">
-          <p className="t-mono text-ash">{match ? "Équipe" : "Destination"}</p>
+          <p className="t-mono text-ash">{match ? "Équipe" : "Rubrique"}</p>
           <p className="mt-1 line-clamp-2 text-[0.8125rem] leading-tight font-medium tracking-[0.04em] text-linen uppercase">{to}</p>
         </div>
       </div>
@@ -67,7 +69,8 @@ export function MatchTicket({
       <p className="mt-6 px-6 text-[clamp(1.375rem,1.1rem+0.9vw,1.875rem)] leading-[1.15] font-light tracking-[-0.03em] text-linen md:px-7">{album.title}</p>
 
       {/* Champs */}
-      <dl className="mt-6 grid grid-cols-3 border-y border-dashed border-line-strong">
+      {/* Date et nombre de photos à leur largeur (jamais tronqués) ; le 3e champ prend le reste. */}
+      <dl className="mt-6 grid grid-cols-[max-content_max-content_minmax(0,1fr)] border-y border-dashed border-line-strong">
         {fields.slice(0, 3).map((field, i) => (
           <div key={field.label} className={`px-6 py-4 md:px-7 ${i ? "border-l border-dashed border-line-strong" : ""}`}>
             <dt className="t-mono text-ash">{field.label}</dt>

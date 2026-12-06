@@ -65,9 +65,13 @@ const union = (a, b) => ({ top: Math.min(a.top, b.top), bottom: Math.max(a.botto
 async function write(name, region, image) {
   const { width } = VARIANTS[name];
   const resized = sharp(image).extract(region).resize({ width, withoutEnlargement: true });
-  const webp = await resized.clone().webp({ quality: 88, alphaQuality: 95, effort: 6 }).toBuffer({ resolveWithObject: true });
+  // PNG à palette (256 couleurs + transparence : suffisant pour un logo clair en aplat),
+  // puis WebP SANS PERTE de cette même image : pixels identiques au PNG, ~40 % plus
+  // léger que l'ancien WebP « qualité 88 » (39 → 23 Ko pour l'emblème, mesuré le 06/12/2026).
+  const png = await resized.clone().png({ compressionLevel: 9, effort: 10 }).toBuffer();
+  await writeFile(join(OUT_DIR, `${name}.png`), png);
+  const webp = await sharp(png).webp({ lossless: true, effort: 6 }).toBuffer({ resolveWithObject: true });
   await writeFile(join(OUT_DIR, `${name}.webp`), webp.data);
-  await resized.clone().png({ compressionLevel: 9, effort: 10 }).toFile(join(OUT_DIR, `${name}.png`));
   console.log(`  · ${name} — ${webp.info.width}×${webp.info.height}, ${(webp.data.length / 1024).toFixed(1)} Ko`);
   return { src: `/brand/${name}.webp`, png: `/brand/${name}.png`, width: webp.info.width, height: webp.info.height };
 }

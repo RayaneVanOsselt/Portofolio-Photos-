@@ -6,11 +6,13 @@ import { services } from "@/data/services";
 
 export const PROJECT_TYPES = [
   ...services.map((s) => ({ value: s.slug, label: s.title })),
+  { value: "concert-festival", label: "Concert, festival ou événement culturel" },
+  { value: "entreprise-marque", label: "Événement d'entreprise ou marque" },
   { value: "demande-photo", label: "Demande d'une photo (joueur, parent, club)" },
   { value: "autre", label: "Autre projet" },
 ] as const;
 
-export const CONTACT_FIELDS = ["lastName", "firstName", "email", "phone", "projectType", "projectDate", "budget", "message", "consent"] as const;
+export const CONTACT_FIELDS = ["lastName", "firstName", "email", "phone", "organization", "projectType", "projectDate", "location", "budget", "message", "consent"] as const;
 
 export type ContactField = (typeof CONTACT_FIELDS)[number];
 export type ContactValues = Record<ContactField, string>;
@@ -20,6 +22,8 @@ export const LIMITS = {
   name: 80,
   email: 254,
   phone: 30,
+  organization: 120,
+  location: 120,
   budget: 80,
   messageMin: 20,
   messageMax: 5000,
@@ -44,8 +48,10 @@ export function readValues(source: FormData | Record<string, unknown>): ContactV
     firstName: sanitize(get("firstName")),
     email: sanitize(get("email")).toLowerCase(),
     phone: sanitize(get("phone")),
+    organization: sanitize(get("organization")),
     projectType: sanitize(get("projectType")),
     projectDate: sanitize(get("projectDate")),
+    location: sanitize(get("location")),
     budget: sanitize(get("budget")),
     message: sanitize(get("message"), { multiline: true }),
     consent: get("consent") === "on" || get("consent") === "true" ? "on" : "",
@@ -80,6 +86,10 @@ export function validateField(field: ContactField, v: ContactValues): string | u
     }
     case "budget":
       if (value.length > LIMITS.budget) return `${LIMITS.budget} caractères maximum.`;
+      return;
+    case "organization":
+    case "location":
+      if (value.length > LIMITS[field]) return `${LIMITS[field]} caractères maximum.`;
       return;
     case "message":
       if (!value) return "Décrivez votre projet en quelques lignes.";

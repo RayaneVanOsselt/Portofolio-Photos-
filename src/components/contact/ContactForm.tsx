@@ -162,7 +162,10 @@ export function ContactForm({ initialProjectType = "", initialMessage = "" }: { 
       <Field id="phone" label="Téléphone" optional error={errors.phone}>
         <input {...inputProps("phone", values, errors, update, onBlur)} type="tel" autoComplete="tel" inputMode="tel" maxLength={LIMITS.phone} />
       </Field>
-      <Field id="projectType" label="Sujet" error={errors.projectType}>
+      <Field id="organization" label="Club, entreprise ou organisation" optional error={errors.organization} className="sm:col-span-2">
+        <input {...inputProps("organization", values, errors, update, onBlur)} type="text" autoComplete="organization" maxLength={LIMITS.organization} placeholder="Club, fédération, festival, agence, marque…" />
+      </Field>
+      <Field id="projectType" label="Type de projet" error={errors.projectType}>
         <div className="relative">
           <select {...inputProps("projectType", values, errors, update, onBlur)} required className={`${fieldClass} appearance-none pr-8 ${values.projectType ? "" : "text-ash"}`}>
             <option value="" disabled>
@@ -177,14 +180,17 @@ export function ContactForm({ initialProjectType = "", initialMessage = "" }: { 
           <ChevronDown size={16} className="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 text-taupe" />
         </div>
       </Field>
-      <Field id="projectDate" label="Date du projet" optional error={errors.projectDate}>
+      <Field id="projectDate" label="Date" optional error={errors.projectDate}>
         <input {...inputProps("projectDate", values, errors, update, onBlur)} type="date" className={`${fieldClass} [color-scheme:dark]`} />
       </Field>
-      <Field id="budget" label="Budget" optional error={errors.budget} className="sm:col-span-2">
+      <Field id="location" label="Lieu" optional error={errors.location}>
+        <input {...inputProps("location", values, errors, update, onBlur)} type="text" autoComplete="address-level2" maxLength={LIMITS.location} placeholder="Ville, stade, salle…" />
+      </Field>
+      <Field id="budget" label="Budget" optional error={errors.budget}>
         <input {...inputProps("budget", values, errors, update, onBlur)} type="text" maxLength={LIMITS.budget} placeholder="Une fourchette ou « à définir »" />
       </Field>
       <Field id="message" label="Message" error={errors.message} className="sm:col-span-2" hint={`${values.message.length} / ${LIMITS.messageMax}`}>
-        <textarea {...inputProps("message", values, errors, update, onBlur)} rows={6} maxLength={LIMITS.messageMax} required placeholder="Le contexte, l'équipe, le lieu, ce dont vous avez besoin…" className={`${fieldClass} resize-y`} />
+        <textarea {...inputProps("message", values, errors, update, onBlur)} rows={6} maxLength={LIMITS.messageMax} required placeholder="Le contexte, l'événement, le nombre de jours, les usages prévus des images…" className={`${fieldClass} resize-y`} />
       </Field>
 
       <div className="sm:col-span-2">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { MatchTicket } from "@/components/albums/MatchTicket";
 import { ButtonLink } from "@/components/ui/Button";
+import { Emphasis } from "@/components/ui/Emphasis";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { PhotoPicture } from "@/components/ui/PhotoPicture";
 import { siteConfig } from "@/config/site";
@@ -16,10 +17,13 @@ type Props = {
   /** Album mis en avant dans le billet (le plus récent). */
   latest?: Album;
   eyebrow: string;
-  title: [string, string];
+  /** L'accroche, une ligne par élément (« *mot* » en ton secondaire). */
+  title: string[];
   lead: string;
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
+  /** Lien discret sous les boutons (parcours « je cherche mes photos »). */
+  photosLink?: { label: string; href: string };
   /** Légende de la photo (galerie dont elle provient). */
   caption?: { label: string; href: string };
 };
@@ -38,7 +42,7 @@ const coverSizes = (photo: Photo) => `(max-aspect-ratio: ${photo.width}/${photo.
  * et à droite le « billet » en verre de la dernière galerie.
  * Chorégraphie d'entrée en CSS (aucune attente de JavaScript).
  */
-export function Hero({ photo, latest, eyebrow, title, lead, primaryCta, secondaryCta, caption }: Props) {
+export function Hero({ photo, latest, eyebrow, title, lead, primaryCta, secondaryCta, photosLink, caption }: Props) {
   const video = siteConfig.heroVideo;
   // Fichiers de /public : le sous-dossier de publication doit être ajouté à la main.
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -63,21 +67,23 @@ export function Hero({ photo, latest, eyebrow, title, lead, primaryCta, secondar
 
       <div className="container-wide flex flex-1 flex-col justify-end pt-[calc(var(--header-height)+3rem)] pb-[clamp(1.5rem,4vh,3rem)]">
         <div className="grid items-end gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7 xl:col-span-8">
+          {/* Conteneur de référence : la taille du titre suit la largeur de cette colonne. */}
+          <div className="@container lg:col-span-7 xl:col-span-8">
             <p className="anim-rise flex items-center gap-2.5 t-mono text-linen" style={delay(500)}>
               <span aria-hidden className="text-sm leading-none text-flamingo">
                 +
               </span>
               {eyebrow}
             </p>
-            <h1 id="hero-title" className="t-display mt-6 text-linen">
-              <span className="line-mask">
-                <span style={delay(300)}>{title[0]}</span>
-              </span>
-              <span className="line-mask">
-                <span style={delay(420)}>{title[1]}</span>
-              </span>
-              <span className="sr-only"> — Photographe sportif{inArea} : hockey, rugby et football</span>
+            <h1 id="hero-title" className="t-display t-hero mt-6 text-linen">
+              {title.map((line, i) => (
+                <span key={line} className="line-mask">
+                  <span style={delay(260 + i * 90)}>
+                    <Emphasis text={line} />{" "}
+                  </span>
+                </span>
+              ))}
+              <span className="sr-only"> — Photographe sportif{inArea} : hockey, football et rugby</span>
             </h1>
             <p className="anim-rise mt-7 max-w-xl text-[clamp(1.0625rem,0.95rem+0.55vw,1.375rem)] leading-[1.5] font-light text-linen/85" style={delay(700)}>
               {lead}
@@ -90,6 +96,13 @@ export function Hero({ photo, latest, eyebrow, title, lead, primaryCta, secondar
                 {secondaryCta.label}
               </ButtonLink>
             </div>
+            {photosLink ? (
+              <p className="anim-rise mt-6" style={delay(950)}>
+                <Link href={photosLink.href} className="link-underline t-mono text-linen/75 hover:text-linen">
+                  {photosLink.label} →
+                </Link>
+              </p>
+            ) : null}
           </div>
 
           {latest ? (

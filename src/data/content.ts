@@ -15,11 +15,18 @@ export const homeContent = {
   hero: {
     photoId: "albums/fih-pro-league/hommes/27-06-2026-belgique-pays-bas-men/belgique/IMG_3563.jpg",
     eyebrow: "Photographe sportif · Bruxelles & Brabant wallon",
-    /** Deux lignes, affichées en très grand (capitales étendues). */
-    title: ["Au cœur", "du jeu."] as [string, string],
-    lead: "Hockey, football et rugby à Bruxelles et en Brabant wallon : matchs, équipes et clubs photographiés au bord du terrain. Vos photos en ligne sous 48 h après le match.",
-    primaryCta: { label: "Voir les albums", href: "/albums" },
-    secondaryCta: { label: "Trouver mes photos", href: "/galeries" },
+    /**
+     * L'accroche, une ligne par élément, en très grand (capitales étendues).
+     * Les mots entre *astérisques* passent en ton secondaire (Taupe).
+     * « Capturer l'intensité. Immortaliser l'instant. » : l'action ET l'émotion,
+     * vraie pour le sport aujourd'hui comme pour les concerts et événements demain.
+     */
+    title: ["Capturer", "l'intensité.", "*Immortaliser*", "*l'instant.*"],
+    lead: "L'action, l'émotion, le moment décisif : je photographie le hockey, le football et le rugby au bord du terrain, du championnat de Belgique à la FIH Pro League. Chaque match en ligne sous 48 h.",
+    primaryCta: { label: "Voir le portfolio", href: "/selection" },
+    secondaryCta: { label: "Discutons de votre projet", href: "/contact" },
+    /** Lien discret pour les joueurs, parents et supporters (le bouton « Mes photos » est masqué sur téléphone). */
+    photosLink: { label: "Joueur, parent, supporter ? Retrouver mes photos", href: "/galeries" },
   },
   /**
    * « À la une » sous le hero : la catégorie la plus prestigieuse, en très grand.
@@ -36,7 +43,7 @@ export const homeContent = {
 export const aboutContent = {
   portraitId: "site/about/rayane-photographe-sportif-au-bord-du-terrain.jpg",
   /** Spécialités (puces de la page À propos et de l'accueil). */
-  specialties: ["Hockey sur gazon", "Rugby", "Football", "Portraits d'équipe", "Contenus pour clubs"],
+  specialties: ["Hockey sur gazon", "Hockey en salle", "Football", "Rugby", "Portraits d'équipe", "Contenus pour clubs"],
   wideId: "albums/rwdm/2026-2027/03-10-2026-union-sg-b-rwdm/IMG_6956.jpg",
   /** Mini-bio (4-5 phrases) : page À propos et accueil. */
   intro:

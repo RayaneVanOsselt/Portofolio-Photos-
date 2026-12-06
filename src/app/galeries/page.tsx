@@ -50,7 +50,7 @@ export default function GalleriesPage() {
         <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end">
           <h1 className="t-h1 text-[clamp(2.25rem,0.8rem+4.6vw,5.5rem)] text-linen lg:col-span-8">
             <span className="line-mask">
-              <span style={delay(180)}>Vos photos,</span>
+              <span style={delay(180)}>Vos photos, </span>
             </span>
             <span className="line-mask">
               <span style={delay(260)} className="text-taupe">

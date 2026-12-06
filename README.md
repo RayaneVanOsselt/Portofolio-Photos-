@@ -61,8 +61,15 @@ Albums                                   /albums
 ├── FIH Pro League                       /albums/fih-pro-league
 │   ├── Hommes                           /albums/fih-pro-league/hommes
 │   └── Femmes                           /albums/fih-pro-league/femmes
+├── Indoor Season (hockey en salle)      /albums/hockey-indoor
+│   └── Saison 2026-2027                 /albums/hockey-indoor/2026-2027
+│       └── 05/12/2026 — Journée indoor  /albums/hockey-indoor/2026-2027/05-12-2026-journee-indoor
 └── …
 ```
+
+La page **/hockey** regroupe tout le hockey en deux saisons : **Outdoor Season** (gazon, par défaut) et **Indoor Season** (salle). Une catégorie de hockey en salle porte `season: "indoor"` (hérité par ses sous-catégories) : elle apparaît alors dans la partie Indoor de /hockey, dans le menu (« Hockey · Indoor ») et les textes alternatifs disent « hockey en salle ». Prochaine saison indoor : ajouter `{ slug: "2027-2028", title: "Saison 2027-2028", albums: [ … ] }` dans `children` de la catégorie `hockey-indoor`, et ranger les photos dans `Dossier photos/Indoor Season/Saison 2027-2028/`.
+
+Disciplines possibles (`sport`) : `hockey`, `football`, `rugby`, `basketball`, `other-sports`, `concerts`, `events`, `brands`, `portraits`. Une discipline sans album n'apparaît nulle part (aucune catégorie vide n'est affichée).
 
 Les matchs sont **triés automatiquement par date**, du plus récent au plus ancien, partout sur le site : l'ordre d'écriture dans le fichier n'a aucune importance.
 
@@ -257,7 +264,8 @@ Le site étant statique (sans serveur), les messages sont envoyés par **EmailJS
 3. **Email Templates → Create New Template** :
    - **Subject** : `{{title}}`
    - **Content** : par exemple
-     `Nom : {{name}}` · `E-mail : {{email}}` · `Téléphone : {{phone}}` · `Sujet : {{project_type}}` · `Date : {{project_date}}` · `Budget : {{budget}}` · `Message : {{message}}` · `Envoyé le {{time}}`
+     `Nom : {{name}}` · `E-mail : {{email}}` · `Téléphone : {{phone}}` · `Club / organisation : {{organization}}` · `Type de projet : {{project_type}}` · `Date : {{project_date}}` · `Lieu : {{location}}` · `Budget : {{budget}}` · `Message : {{message}}` · `Envoyé le {{time}}`
+   - Les champs **Club / organisation** et **Lieu** (ajoutés le 06/12/2026) sont aussi recopiés en tête de `{{message}}` : un modèle qui n'a pas encore `{{organization}}` et `{{location}}` les reçoit quand même.
    - **To Email** : votre adresse · **Reply To** : `{{email}}` (pour répondre directement au visiteur)
    - **Save**, puis notez le **Template ID** (ex. `template_xy98zw7`).
    - Version mise en page à la charte du site (logo, couleurs, polices, bouton « Répondre ») : **`assets/email/demande-contact.html`** — dans le modèle, **Modifier le contenu** → bouton code source (`< >`), tout remplacer par ce fichier, enregistrer.
@@ -306,6 +314,7 @@ src/
 │   ├── matchs/               Calendrier : tous les matchs par année et par mois
 │   ├── og/albums/            Images de partage des albums (JPEG générés au build)
 │   ├── galeries/             Retrouver mes photos (recherche + code d'accès)
+│   ├── hockey/               Hockey : Outdoor Season (gazon) et Indoor Season (salle)
 │   ├── football/             Archive football
 │   ├── search-index.json/    Index de la recherche ⌘K (chargé à la première ouverture)
 │   ├── portfolio/            Redirection de l'ancienne adresse vers /albums

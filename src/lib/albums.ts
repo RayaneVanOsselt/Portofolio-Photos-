@@ -17,7 +17,7 @@ import logoManifest from "@/data/logo-manifest.json";
 import { getFolderChapters, getFolderPhotos } from "@/data/photos";
 import { selection } from "@/data/selection";
 import { isDownloadEnabled } from "@/lib/downloads";
-import type { Album, AlbumInput, Category, CategoryInput, Chapter, ClubInput, Crest, MatchInfo, MatchInput, Photo, Sport } from "@/lib/types";
+import type { Album, AlbumInput, Category, CategoryInput, Chapter, ClubInput, Crest, MatchInfo, MatchInput, Photo, Season, Sport } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 
 /** Adresse de la section : /albums/<catégorie>/…/<album>. */
@@ -27,10 +27,44 @@ const PHOTO_ROOT = "albums";
 /** Dossiers des photos de pages (hors albums). */
 const SITE_FOLDERS = ["site/home", "site/about", "site/services"];
 
-/** « hockey sur gazon » — pour les phrases (descriptions, textes alternatifs). */
-export const SPORT_LABEL: Record<Sport, string> = { hockey: "hockey sur gazon", rugby: "rugby", football: "football" };
-/** « Hockey » — pour les libellés et les regroupements. */
-export const SPORT_NAME: Record<Sport, string> = { hockey: "Hockey", rugby: "Rugby", football: "Football" };
+/** « hockey sur gazon » — pour les phrases (descriptions, textes alternatifs). Voir aussi `disciplineLabel`. */
+export const SPORT_LABEL: Record<Sport, string> = {
+  hockey: "hockey sur gazon",
+  football: "football",
+  rugby: "rugby",
+  basketball: "basket-ball",
+  "other-sports": "sport",
+  concerts: "concert",
+  events: "événement",
+  brands: "photographie de marque",
+  portraits: "portrait",
+};
+/** « Hockey » — pour les libellés et les regroupements. Voir aussi `disciplineName`. */
+export const SPORT_NAME: Record<Sport, string> = {
+  hockey: "Hockey",
+  football: "Football",
+  rugby: "Rugby",
+  basketball: "Basketball",
+  "other-sports": "Autres disciplines",
+  concerts: "Concerts & festivals",
+  events: "Événements",
+  brands: "Marques & entreprises",
+  portraits: "Portraits",
+};
+/** Saisons du hockey, telles qu'affichées (menu, page Hockey). */
+export const SEASON_NAME: Record<Season, string> = { outdoor: "Outdoor Season", indoor: "Indoor Season" };
+
+const isIndoorHockey = (category: Category) => category.sport === "hockey" && category.season === "indoor";
+
+/** « hockey en salle » ou « hockey sur gazon », « football »… — pour les phrases. */
+export function disciplineLabel(category: Category) {
+  return isIndoorHockey(category) ? "hockey en salle" : SPORT_LABEL[category.sport];
+}
+
+/** « Hockey en salle », « Hockey », « Football »… — pour les libellés courts. */
+export function disciplineName(category: Category) {
+  return isIndoorHockey(category) ? "Hockey en salle" : SPORT_NAME[category.sport];
+}
 
 const plain = (value: string) =>
   value
@@ -116,6 +150,8 @@ function resolveCategory(input: CategoryInput, parent?: Category): Category {
   if (!SLUG.test(input.slug)) fail(`catégorie « ${input.title} » : le slug « ${input.slug} » ne doit contenir que des minuscules, des chiffres et des tirets`);
   const sport = input.sport ?? parent?.sport;
   if (!sport) fail(`catégorie « ${input.title} » : précisez le sport (hockey, football ou rugby)`);
+  const season = input.season ?? parent?.season ?? "outdoor";
+  if (season === "indoor" && sport !== "hockey") fail(`catégorie « ${input.title} » : \`season: "indoor"\` est réservé au hockey`);
   const path = parent ? [...parent.path, input.slug] : [input.slug];
   const category: Category = {
     slug: input.slug,
@@ -124,6 +160,7 @@ function resolveCategory(input: CategoryInput, parent?: Category): Category {
     kicker: input.kicker ?? (parent ? parent.title : SPORT_NAME[sport]),
     intro: input.intro,
     sport,
+    season,
     path,
     href: `${ALBUMS_HREF}/${path.join("/")}`,
     parent,
@@ -220,7 +257,7 @@ const GENERIC_ALT = /^(?:photographie|(?:dsc[fn]?|img|mg|pxl|p|photo|image|captu
  */
 function withContextAlt(photo: Photo, album: Album, n: number): Photo {
   if (GENERIC_ALT.test(photo.alt.trim())) {
-    return { ...photo, alt: `${album.title} — photo ${n} (${SPORT_LABEL[album.category.sport]}, ${formatDate(album.date)})` };
+    return { ...photo, alt: `${album.title} — photo ${n} (${disciplineLabel(album.category)}, ${formatDate(album.date)})` };
   }
   if (plain(photo.alt).includes(plain(album.title))) return photo;
   return { ...photo, alt: `${photo.alt} — ${album.title}` };
@@ -316,12 +353,39 @@ export function getCategoryByPath(path: string[]): Category | undefined {
 }
 
 /** Pages dédiées à un sport (archive, recherche, tous les matchs), reliées depuis le menu et les albums. */
-export const SPORT_PAGES: Partial<Record<Sport, string>> = { football: "/football" };
+export const SPORT_PAGES: Partial<Record<Sport, string>> = { hockey: "/hockey", football: "/football" };
 
-/** Catégories principales regroupées par sport (menu, page Albums). */
-export function getCategoryGroups(): { sport: Sport; label: string; href?: string; categories: Category[] }[] {
-  const sports = [...new Set(categories.map((c) => c.sport))];
-  return sports.map((sport) => ({ sport, label: SPORT_NAME[sport], href: SPORT_PAGES[sport], categories: categories.filter((c) => c.sport === sport) }));
+/** Ancre de chaque saison sur la page Hockey (/hockey/#indoor). */
+export const SEASON_ANCHOR: Record<Season, string> = { outdoor: "outdoor", indoor: "indoor" };
+
+/** Le hockey a-t-il des catégories en salle ? (sinon il reste un seul groupe « Hockey »). */
+const hasIndoor = () => categories.some(isIndoorHockey);
+
+export type CategoryGroup = { key: string; sport: Sport; season: Season; label: string; href?: string; categories: Category[] };
+
+/**
+ * Catégories principales regroupées par discipline (menu, pied de page), dans l'ordre
+ * de src/data/albums.ts. Le hockey se partage en deux groupes dès qu'une catégorie
+ * indoor existe : « Hockey · Outdoor » (gazon) et « Hockey · Indoor » (salle).
+ */
+export function getCategoryGroups(): CategoryGroup[] {
+  const split = hasIndoor();
+  const keyOf = (c: Category) => (c.sport === "hockey" && split ? `hockey-${c.season}` : c.sport);
+  const keys = [...new Set(categories.map(keyOf))];
+  return keys.map((key) => {
+    const list = categories.filter((c) => keyOf(c) === key);
+    const { sport, season } = list[0];
+    const page = SPORT_PAGES[sport];
+    const seasonal = sport === "hockey" && split;
+    return {
+      key,
+      sport,
+      season,
+      label: seasonal ? `${SPORT_NAME[sport]} · ${season === "indoor" ? "Indoor" : "Outdoor"}` : SPORT_NAME[sport],
+      href: page ? (seasonal ? `${page}/#${SEASON_ANCHOR[season]}` : page) : undefined,
+      categories: list,
+    };
+  });
 }
 
 /**
@@ -370,15 +434,6 @@ export function getCategoryAlbums(category: Category): Album[] {
 /** Catégories principales où l'album apparaît : la sienne, puis celles qui le montrent aussi (`include`). */
 export function albumRoots(album: Album): string[] {
   return [...new Set([album.category, ...(alsoIn.get(album) ?? [])].map((c) => c.path[0]))];
-}
-
-/**
- * Albums mis en avant (`featured`) qui ont déjà des photos, dans l'ordre des
- * catégories de src/data/albums.ts (la FIH Pro League d'abord), puis par date.
- */
-export function getFeaturedAlbums(): Album[] {
-  const rank = (album: Album) => categories.findIndex((c) => c.slug === album.path[0]);
-  return publicAlbums.filter((a) => a.featured && a.cover).sort((a, b) => rank(a) - rank(b) || byDateDesc(a, b));
 }
 
 /** Albums d'un sport, les plus récents d'abord. */
