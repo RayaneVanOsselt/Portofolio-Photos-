@@ -36,4 +36,4 @@ export function IntroCurtain() {
 const HOME = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`;
 
 /** Script de <head> : décide, avant le premier affichage, si le rideau est joué. */
-export const INTRO_SCRIPT = `try{var d=document.documentElement,p=location.pathname;if((p===${JSON.stringify(HOME)}||p===${JSON.stringify(`${HOME}index.html`)})&&!sessionStorage.getItem("rayvo:intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.setAttribute("data-intro","");sessionStorage.setItem("rayvo:intro","1");setTimeout(function(){d.removeAttribute("data-intro")},4200)}}catch(e){}`;
+export const INTRO_SCRIPT = `try{var d=document.documentElement,p=location.pathname;if((p===${JSON.stringify(HOME)}||p===${JSON.stringify(`${HOME}index.html`)})&&!sessionStorage.getItem("rayvo:intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.setAttribute("data-intro","");sessionStorage.setItem("rayvo:intro","1");setTimeout(function(){d.removeAttribute("data-intro")},3000)}}catch(e){}`;
