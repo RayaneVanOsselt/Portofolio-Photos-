@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, JetBrains_Mono, Poppins } from "next/font/google";
 import { INTRO_SCRIPT, IntroCurtain } from "@/components/effects/IntroCurtain";
+import { FIT_HEADINGS_SCRIPT } from "@/components/effects/FitHeadings";
 import { RevealObserver } from "@/components/effects/RevealObserver";
 import { ScrollTop } from "@/components/effects/ScrollTop";
 import { Footer } from "@/components/layout/Footer";
@@ -96,6 +97,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        {/* Grands titres : aucun mot coupé en deux (voir FitHeadings.ts). Après le contenu, avant l'affichage. */}
+        <script dangerouslySetInnerHTML={{ __html: FIT_HEADINGS_SCRIPT }} />
 
         <ScrollTop />
         <RevealObserver />

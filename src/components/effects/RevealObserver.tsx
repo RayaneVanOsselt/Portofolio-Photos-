@@ -28,16 +28,27 @@ export function RevealObserver() {
     };
     observeWithin(document);
 
+    // Grands titres ajustés à leur colonne (script FIT_HEADINGS_SCRIPT du layout).
+    const fit = (target: Node | null) => {
+      const el = target instanceof Element ? target : target?.parentElement;
+      if (el) (window as Window & { __rayvoFit?: (root: Element) => void }).__rayvoFit?.(el);
+    };
+
     const mo = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
+        if (mutation.type === "characterData") {
+          fit(mutation.target);
+          continue;
+        }
         mutation.addedNodes.forEach((node) => {
+          fit(node);
           if (!(node instanceof Element)) return;
           if (node.matches("[data-reveal]:not(.is-visible)")) io.observe(node);
           observeWithin(node);
         });
       }
     });
-    mo.observe(document.body, { childList: true, subtree: true });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
 
     return () => {
       io.disconnect();

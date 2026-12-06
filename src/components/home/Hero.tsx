@@ -64,12 +64,16 @@ export function Hero({ photo, latest, eyebrow, title, lead, primaryCta, secondar
       {/* Voiles de lisibilité : le texte se pose sur la photo sans l'éteindre */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(19_20_18/0.82)_0%,rgb(19_20_18/0.45)_45%,rgb(19_20_18/0.1)_100%)]" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(19_20_18/0.55)_0%,transparent_22%,transparent_60%,rgb(19_20_18/0.9)_100%)]" />
+      {/* Téléphone et tablette : le texte occupe toute la largeur, y compris la partie
+          droite de la photo que le voile horizontal laisse claire. Voile plus dense sous
+          le texte (bas de l'écran), retiré sur grand écran où le texte reste à gauche. */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(19_20_18/0.2)_0%,rgb(19_20_18/0.45)_35%,rgb(19_20_18/0.78)_70%,rgb(19_20_18/0.9)_100%)] lg:hidden" />
 
       <div className="container-wide flex flex-1 flex-col justify-end pt-[calc(var(--header-height)+3rem)] pb-[clamp(1.5rem,4vh,3rem)]">
         <div className="grid items-end gap-12 lg:grid-cols-12">
           {/* Conteneur de référence : la taille du titre suit la largeur de cette colonne. */}
           <div className="@container lg:col-span-7 xl:col-span-8">
-            <p className="anim-rise flex items-center gap-2.5 t-mono text-linen" style={delay(500)}>
+            <p className="anim-rise flex items-center gap-2.5 t-mono text-linen" style={delay(250)}>
               <span aria-hidden className="text-sm leading-none text-flamingo">
                 +
               </span>
@@ -78,26 +82,26 @@ export function Hero({ photo, latest, eyebrow, title, lead, primaryCta, secondar
             <h1 id="hero-title" className="t-display t-hero mt-6 text-linen">
               {title.map((line, i) => (
                 <span key={line} className="line-mask">
-                  <span style={delay(260 + i * 90)}>
+                  <span style={delay(120 + i * 70)}>
                     <Emphasis text={line} />{" "}
                   </span>
                 </span>
               ))}
               <span className="sr-only"> — Photographe sportif{inArea} : hockey, football et rugby</span>
             </h1>
-            <p className="anim-rise mt-7 max-w-xl text-[clamp(1.0625rem,0.95rem+0.55vw,1.375rem)] leading-[1.5] font-light text-linen/85" style={delay(700)}>
+            <p className="anim-rise mt-7 max-w-xl text-[clamp(1.0625rem,0.95rem+0.55vw,1.375rem)] leading-[1.5] font-light text-linen/90 [text-shadow:0_1px_12px_rgb(19_20_18/0.6)]" style={delay(380)}>
               {lead}
             </p>
-            <div className="anim-rise mt-9 flex flex-wrap gap-3" style={delay(850)}>
+            <div className="anim-rise mt-9 flex flex-wrap gap-3" style={delay(460)}>
               <ButtonLink href={primaryCta.href} variant="signal" size="lg">
                 {primaryCta.label}
               </ButtonLink>
-              <ButtonLink href={secondaryCta.href} variant="ghost" size="lg" icon={false} className="backdrop-blur-md">
+              <ButtonLink href={secondaryCta.href} variant="ghost" size="lg" icon={false} className="border border-linen/35 bg-night/55! backdrop-blur-md hover:border-linen/60 hover:bg-night/75!">
                 {secondaryCta.label}
               </ButtonLink>
             </div>
             {photosLink ? (
-              <p className="anim-rise mt-6" style={delay(950)}>
+              <p className="anim-rise mt-6" style={delay(540)}>
                 <Link href={photosLink.href} className="link-underline t-mono text-linen/75 hover:text-linen">
                   {photosLink.label} →
                 </Link>
@@ -106,7 +110,7 @@ export function Hero({ photo, latest, eyebrow, title, lead, primaryCta, secondar
           </div>
 
           {latest ? (
-            <div className="anim-rise hidden lg:col-span-5 lg:block xl:col-span-4" style={delay(1000)}>
+            <div className="anim-rise hidden lg:col-span-5 lg:block xl:col-span-4" style={delay(560)}>
               <MatchTicket
                 album={latest}
                 label="Dernier album"
@@ -123,7 +127,7 @@ export function Hero({ photo, latest, eyebrow, title, lead, primaryCta, secondar
           ) : null}
         </div>
 
-        <div className="anim-fade mt-[clamp(2.5rem,6vh,4.5rem)] flex items-center justify-between gap-6 border-t border-line pt-4 t-mono text-linen/70" style={delay(1200)}>
+        <div className="anim-fade mt-[clamp(2.5rem,6vh,4.5rem)] flex items-center justify-between gap-6 border-t border-line pt-4 t-mono text-linen/70" style={delay(700)}>
           <span className="flex items-center gap-3">
             <span aria-hidden className="relative h-6 w-px overflow-hidden bg-line-strong">
               <span className="scroll-cue absolute inset-x-0 top-0 h-1/2 bg-flamingo" />
