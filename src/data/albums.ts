@@ -523,41 +523,35 @@ export const albumTree: CategoryInput[] = [
   },
   {
     // Basket (page /basket), ajouté le 19/12/2026 : Royal IV Brussels puis Royal Canter Schaerbeek.
-    // Club → Saison → Match, comme le RWDM : l'équipe (Messieurs 1, Dames 1…) pourra être précisée ensuite.
+    // Club → Équipe → Match, comme le hockey : l'équipe A (« Royal IV Brussels A » sur la feuille de match).
     slug: "royal-iv-brussels",
     title: "Royal IV Brussels",
     sport: "basketball",
     club: "royal-iv-brussels",
     children: [
       {
-        slug: "2026-2027",
-        title: "Saison 2026-2027",
+        slug: "equipe-a",
+        title: "Équipe A",
         albums: [
           {
-            // Créé le jour du match, SANS photos : la page affiche « Photos à venir ».
-            // À confirmer : équipe à domicile, catégorie (Messieurs, Dames…), lieu, score.
-            slug: "19-12-2026-royal-iv-brussels-royal-canter-schaerbeek",
+            // Feuille de match n° NAHSE21AKF13, samedi 19/12/2026 : Royal IV Brussels A 60 – 72 Amon Jeugd Gentson A.
+            // Créé SANS photos : la page affiche « Photos à venir » jusqu'au dépôt dans le dossier `source`.
+            slug: "19-12-2026-royal-iv-brussels-a-amon-jeugd-gentson-a",
             date: "2026-12-19",
-            match: { home: "Royal IV Brussels", away: "Royal Canter Schaerbeek" },
-            source: "Royal IV Brussels/Saison 2026-2027/2026-12-19 Royal IV Brussels vs Royal Canter Schaerbeek",
+            match: { home: "Royal IV Brussels A", away: "Amon Jeugd Gentson A", score: [60, 72] },
+            source: "Royal IV Brussels/Équipe A/2026-12-19 Royal IV Brussels A vs Amon Jeugd Gentson A",
           },
         ],
       },
     ],
   },
   {
-    // Le même match, montré aussi sous Royal Canter Schaerbeek (`include`) : une seule adresse, aucune photo en double.
+    // Pas encore de match photographié : la page du club affiche « Les albums de cette catégorie arrivent bientôt ».
+    // Premier match : ajouter `children: [{ slug: "equipe-a", title: "Équipe A", albums: [ … ] }]` (ou l'équipe concernée).
     slug: "canter-schaerbeek",
     title: "Royal Canter Schaerbeek",
     sport: "basketball",
     club: "canter-schaerbeek",
-    children: [
-      {
-        slug: "2026-2027",
-        title: "Saison 2026-2027",
-        include: ["19-12-2026-royal-iv-brussels-royal-canter-schaerbeek"],
-      },
-    ],
   },
 ];
 

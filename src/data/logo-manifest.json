@@ -29,6 +29,12 @@
     "width": 256,
     "height": 256
   },
+  "gentson": {
+    "src": "/logos/gentson.webp",
+    "png": "/logos/gentson.png",
+    "width": 109,
+    "height": 121
+  },
   "leopold": {
     "src": "/logos/leopold.webp",
     "png": "/logos/leopold.png",
