@@ -13,7 +13,7 @@ const PATH = "/matchs";
 
 export const metadata: Metadata = pageMetadata({
   title: "Calendrier des matchs photographiés",
-  description: `Tous les matchs photographiés, par année et par mois : hockey sur gazon, football et rugby. Ouvrez une date, retrouvez toutes les photos de la rencontre. Photographe sportif${inArea}.`,
+  description: `Tous les matchs photographiés, par année et par mois : hockey sur gazon et en salle, football, rugby et basket. Ouvrez une date, retrouvez toutes les photos de la rencontre. Photographe sportif${inArea}.`,
   path: PATH,
 });
 

@@ -242,7 +242,7 @@ function ResultRow({ entry, query, hasDates }: { entry: GalleryEntry; query: str
           <ThumbImage src={entry.cover.src} sizes="(min-width: 640px) 136px, 88px" className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-105" />
         ) : entry.logo ? (
           <span className="grid size-[62%] max-h-full place-items-center rounded-full bg-white">
-            <Image src={publicPath(entry.logo)} alt="" width={64} height={64} unoptimized className="h-[68%] w-[68%] object-contain" />
+            <Image src={publicPath(entry.logo)} alt="" width={64} height={64} unoptimized className="h-[68%] min-h-0 w-[68%] object-contain" />
           </span>
         ) : null}
       </span>

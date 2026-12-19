@@ -14,7 +14,7 @@ import { absoluteUrl, inArea, pageMetadata } from "@/lib/seo";
 import { pad } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Albums photo — hockey, football, rugby",
+  title: "Albums photo — hockey, football, rugby, basket",
   description: `Tous les albums photo, par club et par compétition : ${getCategories()
     .map((c) => c.title)
     .join(", ")}. Chaque match en images, du plus récent au plus ancien. Photographe sportif${inArea}.`,
@@ -41,7 +41,7 @@ export default function AlbumsPage() {
     <>
       <PageIntro
         crumbs={[{ name: "Albums", path: ALBUMS_HREF }]}
-        kicker="Hockey · Football · Rugby — Bruxelles & Brabant wallon"
+        kicker="Hockey · Football · Rugby · Basket — Bruxelles & Brabant wallon"
         title="Albums"
         intro={<p>Choisissez un club ou une compétition, puis un match : toutes les photos de la rencontre vous attendent, en ligne sous {siteConfig.turnaround} après le coup de sifflet final.</p>}
         aside={

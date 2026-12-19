@@ -19,7 +19,7 @@ const { firstName, lastName } = siteConfig.owner;
 
 export const metadata: Metadata = pageMetadata({
   title: `${firstName} ${lastName} — photographe sportif${inArea}`,
-  description: `${firstName}, le photographe derrière ${siteConfig.name} : passionné de photographie de sport, il couvre le hockey, le football et le rugby${inArea}. Photos en ligne sous ${siteConfig.turnaround}.`,
+  description: `${firstName}, le photographe derrière ${siteConfig.name} : passionné de photographie de sport, il couvre le hockey, le football, le rugby et le basket${inArea}. Photos en ligne sous ${siteConfig.turnaround}.`,
   path: "/about",
 });
 

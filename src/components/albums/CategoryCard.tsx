@@ -89,7 +89,9 @@ export function CategoryCard({
 
   return (
     <article
-      className={`photo-hover group relative isolate flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-wash transition-colors duration-300 hover:border-line-strong has-[a:focus-visible]:border-flamingo ${FRAME[layout]} ${className}`}
+      // overflow-clip (et non hidden) : la tuile reste rognée aux coins arrondis, mais un nom long sur deux
+      // lignes (« Royal Canter Schaerbeek ») l'agrandit au lieu d'être coupé — `aspect-*` n'est plus qu'un minimum.
+      className={`photo-hover group relative isolate flex flex-col overflow-clip rounded-[var(--radius-card)] border border-line bg-wash transition-colors duration-300 hover:border-line-strong has-[a:focus-visible]:border-flamingo ${FRAME[layout]} ${className}`}
     >
       {category.cover ? (
         <>

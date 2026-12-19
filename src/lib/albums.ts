@@ -44,7 +44,7 @@ export const SPORT_NAME: Record<Sport, string> = {
   hockey: "Hockey",
   football: "Football",
   rugby: "Rugby",
-  basketball: "Basketball",
+  basketball: "Basket",
   "other-sports": "Autres disciplines",
   concerts: "Concerts & festivals",
   events: "Événements",
@@ -149,7 +149,7 @@ const inclusions: { slug: string; category: Category }[] = [];
 function resolveCategory(input: CategoryInput, parent?: Category): Category {
   if (!SLUG.test(input.slug)) fail(`catégorie « ${input.title} » : le slug « ${input.slug} » ne doit contenir que des minuscules, des chiffres et des tirets`);
   const sport = input.sport ?? parent?.sport;
-  if (!sport) fail(`catégorie « ${input.title} » : précisez le sport (hockey, football ou rugby)`);
+  if (!sport) fail(`catégorie « ${input.title} » : précisez le sport (hockey, football, rugby, basketball…)`);
   const season = input.season ?? parent?.season ?? "outdoor";
   if (season === "indoor" && sport !== "hockey") fail(`catégorie « ${input.title} » : \`season: "indoor"\` est réservé au hockey`);
   const path = parent ? [...parent.path, input.slug] : [input.slug];
@@ -353,7 +353,7 @@ export function getCategoryByPath(path: string[]): Category | undefined {
 }
 
 /** Pages dédiées à un sport (archive, recherche, tous les matchs), reliées depuis le menu et les albums. */
-export const SPORT_PAGES: Partial<Record<Sport, string>> = { hockey: "/hockey", football: "/football" };
+export const SPORT_PAGES: Partial<Record<Sport, string>> = { hockey: "/hockey", football: "/football", basketball: "/basket" };
 
 /** Ancre de chaque saison sur la page Hockey (/hockey/#indoor). */
 export const SEASON_ANCHOR: Record<Season, string> = { outdoor: "outdoor", indoor: "indoor" };

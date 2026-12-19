@@ -87,7 +87,7 @@ export function Hero({ photo, latest, eyebrow, title, lead, primaryCta, secondar
                   </span>
                 </span>
               ))}
-              <span className="sr-only"> — Photographe sportif{inArea} : hockey, football et rugby</span>
+              <span className="sr-only"> — Photographe sportif{inArea} : hockey, football, rugby et basket</span>
             </h1>
             <p className="anim-rise mt-7 max-w-xl text-[clamp(1.0625rem,0.95rem+0.55vw,1.375rem)] leading-[1.5] font-light text-linen/90 [text-shadow:0_1px_12px_rgb(19_20_18/0.6)]" style={delay(380)}>
               {lead}
