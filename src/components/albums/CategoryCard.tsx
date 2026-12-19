@@ -84,7 +84,8 @@ export function CategoryCard({
   className?: string;
 }) {
   const Heading = headingLevel;
-  const albums = `${category.albumCount} album${category.albumCount > 1 ? "s" : ""}`;
+  // Club déclaré avant son premier match (ex. Royal Canter Schaerbeek) : « Albums à venir » plutôt que « 0 album ».
+  const albums = category.albumCount ? `${category.albumCount} album${category.albumCount > 1 ? "s" : ""}` : "Albums à venir";
   const big = layout === "hero" || layout === "full";
 
   return (
