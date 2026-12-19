@@ -30,6 +30,9 @@ export const clubs = {
   // les autres orthographes (« Royal 4 Brussels », « Cantor ») restent reconnues.
   "royal-iv-brussels": { name: "Royal IV Brussels", aliases: ["Royal 4 Brussels"] },
   "canter-schaerbeek": { name: "Royal Canter Schaerbeek", aliases: ["Canter Schaerbeek", "Royal Cantor Schaerbeek", "Cantor Schaerbeek"] },
+  // Adversaire du Royal IV Brussels A le 19/12/2026. Logo découpé dans la capture de la feuille de match
+  // (159 × 158 px, fond rouge retiré autour du cercle) : à remplacer par un fichier plus net si disponible.
+  gentson: { name: "Amon Jeugd Gentson", aliases: ["Jeugd Gentson", "Gentson"] },
   "fih-pro-league": { name: "FIH Pro League", kind: "competition" },
   // Logo de la catégorie Rugby (menu, pages) : jamais reconnu dans un nom d'équipe.
   rugby: { name: "Rugby", kind: "competition" },

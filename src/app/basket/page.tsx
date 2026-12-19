@@ -62,7 +62,7 @@ export default function BasketPage() {
         </section>
       ) : null}
 
-      {/* Les albums basket, club par club (Royal IV Brussels → saisons → matchs) */}
+      {/* Les albums basket, club par club (Royal IV Brussels → équipes → matchs) */}
       {clubs.length ? (
         <section aria-labelledby="clubs-title" className="container-wide section-sm">
           <SectionStamp id="clubs-title" meta={`${plural(clubs.length, "club")} · ${plural(albums.length, "match")}`} className="mb-10 md:mb-14">

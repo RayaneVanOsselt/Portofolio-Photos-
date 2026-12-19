@@ -101,5 +101,5 @@ Chaque ligne : le dossier du match → le nombre de photos → l'album sur le si
 ### basketball
 
 **Royal IV Brussels** — dossier `Royal IV Brussels/`
-- Saison 2026-2027
-  - `2026-12-19 Royal IV Brussels vs Royal Canter Schaerbeek` — photos à venir → https://rayvocaptures0808.be/albums/royal-iv-brussels/2026-2027/19-12-2026-royal-iv-brussels-royal-canter-schaerbeek/
+- Équipe A
+  - `2026-12-19 Royal IV Brussels A vs Amon Jeugd Gentson A` — photos à venir → https://rayvocaptures0808.be/albums/royal-iv-brussels/equipe-a/19-12-2026-royal-iv-brussels-a-amon-jeugd-gentson-a/
