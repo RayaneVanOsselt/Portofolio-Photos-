@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ClubCrest } from "@/components/clubs/ClubCrest";
+import { CourtLines } from "@/components/basket/CourtLines";
 import { PitchLines } from "@/components/football/PitchLines";
 import { ShareGalleryButton } from "@/components/galleries/ShareGalleryButton";
 import { Gallery, type GallerySection } from "@/components/gallery/Gallery";
@@ -47,6 +48,8 @@ export function AlbumView({ album, crumbs, video }: { album: Album; crumbs: Crum
       <header className="relative isolate overflow-hidden">
         {category.sport === "football" ? (
           <PitchLines className="pointer-events-none absolute top-[calc(var(--header-height)+1rem)] right-[-12%] -z-10 hidden h-[78%] w-[62%] text-linen/[0.07] md:block" />
+        ) : category.sport === "basketball" ? (
+          <CourtLines className="pointer-events-none absolute top-[calc(var(--header-height)+1rem)] right-[-12%] -z-10 hidden h-[78%] w-[62%] text-linen/[0.07] md:block" />
         ) : null}
         <div className="container-wide page-top pb-[clamp(2rem,4vw,3.5rem)]">
           <Breadcrumbs items={crumbs} />
@@ -247,7 +250,7 @@ function MatchSheet({ album }: { album: Album }) {
     { label: "Catégorie", value: categoryContext(album.category) },
     { label: "Date", value: formatDate(album.date) },
     { label: "Compétition", value: [match.competition, match.round].filter(Boolean).join(" · ") || null },
-    { label: album.category.sport === "football" ? "Stade" : "Lieu", value: album.location },
+    { label: album.category.sport === "football" ? "Stade" : album.category.sport === "basketball" ? "Salle" : "Lieu", value: album.location },
     { label: "Score", value: scoreLine(album) },
     { label: "Photographe", value: album.photographer ?? siteConfig.name },
   ].filter((f): f is { label: string; value: string } => Boolean(f.value));

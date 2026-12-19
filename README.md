@@ -1,6 +1,6 @@
 # rayvo.captures0808 — Portfolio photographique
 
-Portfolio de photographie sportive (hockey, rugby, football), publié comme **site statique sur GitHub Pages**. Le code est écrit avec Next.js 16, React 19, TypeScript et Tailwind CSS v4 ; une GitHub Action le compile et ne met en ligne que le site final (HTML, CSS, images).
+Portfolio de photographie sportive (hockey, rugby, football, basket), publié comme **site statique sur GitHub Pages**. Le code est écrit avec Next.js 16, React 19, TypeScript et Tailwind CSS v4 ; une GitHub Action le compile et ne met en ligne que le site final (HTML, CSS, images).
 Direction artistique « billet de match à minuit » : la charte de la marque (Heavy Metal, Satin Linen, Taupe Gray, orange Flamingo · Tango · Jaffa) appliquée au style de la référence *dope.security* — canevas presque noir, **une seule couleur signal** (l'orange) rationnée, titres de section « tamponnés » en monospace très espacé, carte « billet » en verre sur le hero, filets fins au lieu des ombres, boutons pilule.
 
 > ⚠️ **Photo temporaire.** L'accueil, les Services et la grande photo de la page À propos utilisent vos photos de match. Seul le **portrait** de la page À propos est encore une photo libre de droits (Unsplash, signalée « Photo temporaire ») : remplacez-le par votre portrait via `public/images/site/about/` (voir §4 ter). Les albums de matchs n'utilisent jamais de photo temporaire.
@@ -68,6 +68,8 @@ Albums                                   /albums
 ```
 
 La page **/hockey** regroupe tout le hockey en deux saisons : **Outdoor Season** (gazon, par défaut) et **Indoor Season** (salle). Une catégorie de hockey en salle porte `season: "indoor"` (hérité par ses sous-catégories) : elle apparaît alors dans la partie Indoor de /hockey, dans le menu (« Hockey · Indoor ») et les textes alternatifs disent « hockey en salle ». Prochaine saison indoor : ajouter `{ slug: "2027-2028", title: "Saison 2027-2028", albums: [ … ] }` dans `children` de la catégorie `hockey-indoor`, et ranger les photos dans `Dossier photos/Indoor Season/Saison 2027-2028/`.
+
+La page **/basket** regroupe le basket (catégories `sport: "basketball"`), sur le modèle de /football : Royal IV Brussels puis Royal Canter Schaerbeek, chacun en Club → Saison → Match. Le match du 19/12/2026 est rangé sous Royal IV Brussels et montré aussi sous Royal Canter Schaerbeek (`include`). Photos : `Dossier photos/Royal IV Brussels/Saison 2026-2027/2026-12-19 Royal IV Brussels vs Royal Canter Schaerbeek/`.
 
 Disciplines possibles (`sport`) : `hockey`, `football`, `rugby`, `basketball`, `other-sports`, `concerts`, `events`, `brands`, `portraits`. Une discipline sans album n'apparaît nulle part (aucune catégorie vide n'est affichée).
 
@@ -316,6 +318,7 @@ src/
 │   ├── galeries/             Retrouver mes photos (recherche + code d'accès)
 │   ├── hockey/               Hockey : Outdoor Season (gazon) et Indoor Season (salle)
 │   ├── football/             Archive football
+│   ├── basket/               Archive basket
 │   ├── search-index.json/    Index de la recherche ⌘K (chargé à la première ouverture)
 │   ├── portfolio/            Redirection de l'ancienne adresse vers /albums
 │   ├── about/ services/ contact/ search/ privacy/ legal/
@@ -331,7 +334,7 @@ src/
 │   ├── search/               Palette de recherche (⌘K ou /)
 │   ├── effects/              Animation d'entrée (IntroCurtain), apparitions au scroll…
 │   ├── ui/                   PhotoPicture (<picture> AVIF + WebP), PhotoImage, boutons, icônes
-│   ├── sections/ contact/ brand/ seo/ football/
+│   ├── sections/ contact/ brand/ seo/ football/ basket/
 ├── config/site.ts            ← nom, coordonnées, réseaux, navigation
 ├── data/
 │   ├── albums.ts             ← l'arborescence : catégories et matchs

@@ -24,7 +24,7 @@ import { getVideos, VIDEOS_HREF } from "@/lib/videos";
 
 export const metadata: Metadata = pageMetadata({
   title: homeTitle,
-  description: `Photographe sportif en Belgique${inArea ? ` (${siteConfig.seo.area})` : ""} : hockey sur gazon et en salle, football, rugby. Reportages de match, portraits d'équipe, contenus pour clubs — photos en ligne sous ${siteConfig.turnaround}.`,
+  description: `Photographe sportif en Belgique${inArea ? ` (${siteConfig.seo.area})` : ""} : hockey sur gazon et en salle, football, rugby, basket. Reportages de match, portraits d'équipe, contenus pour clubs — photos en ligne sous ${siteConfig.turnaround}.`,
   path: "/",
 });
 

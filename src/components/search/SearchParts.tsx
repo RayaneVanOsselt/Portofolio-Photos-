@@ -32,7 +32,7 @@ export function Thumb({ item, recent, size = "size-14", sizes = "64px" }: { item
     return (
       <span className={`grid ${size} shrink-0 place-items-center rounded-[var(--radius-sm)] bg-wash-strong`}>
         <span className="grid size-[78%] place-items-center rounded-full bg-white">
-          <Image src={publicPath(item.thumb.src)} alt="" width={48} height={48} unoptimized className="h-[68%] w-[68%] object-contain" />
+          <Image src={publicPath(item.thumb.src)} alt="" width={48} height={48} unoptimized className="h-[68%] min-h-0 w-[68%] object-contain" />
         </span>
       </span>
     );
