@@ -197,8 +197,9 @@ export type AlbumInput = {
   cover?: string;
   /**
    * Album phare. Sans effet visible depuis la refonte de l'accueil (06/12/2026 : la
-   * FIH Pro League est mise en avant par `homeContent.spotlight`) ; gardé pour une
-   * future mise en avant (page d'événement, newsletter…).
+   * FIH Pro League est mise en avant par `homeContent.spotlight`, les autres albums à la
+   * une par `homeContent.featuredAlbums`) ; gardé pour une future mise en avant
+   * (page d'événement, newsletter…).
    */
   featured?: boolean;
   /**

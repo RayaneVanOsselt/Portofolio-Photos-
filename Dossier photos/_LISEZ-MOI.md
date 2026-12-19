@@ -15,7 +15,7 @@
 
 Les versions web (AVIF, WebP, JPEG à télécharger) sont fabriquées automatiquement dans `public/_photos/` : ne pas y toucher.
 
-## Sommaire — 29 albums · 1339 photos
+## Sommaire — 29 albums · 1423 photos
 
 Chaque ligne : le dossier du match → le nombre de photos → l'album sur le site (https://rayvocaptures0808.be).
 
@@ -98,8 +98,8 @@ Chaque ligne : le dossier du match → le nombre de photos → l'album sur le si
 - Women A
   - `2026-11-28 Charleroi Women A vs Union Women A` — 130 photos → https://rayvocaptures0808.be/albums/charleroi/women-a/28-11-2026-charleroi-women-a-union-women-a/
 
-### basketball
+### Basket
 
 **Royal IV Brussels** — dossier `Royal IV Brussels/`
 - Équipe A
-  - `2026-12-19 Royal IV Brussels A vs Amon Jeugd Gentson A` — photos à venir → https://rayvocaptures0808.be/albums/royal-iv-brussels/equipe-a/19-12-2026-royal-iv-brussels-a-amon-jeugd-gentson-a/
+  - `2026-12-19 Royal IV Brussels A vs Amon Jeugd Gentson A` — 84 photos → https://rayvocaptures0808.be/albums/royal-iv-brussels/equipe-a/19-12-2026-royal-iv-brussels-a-amon-jeugd-gentson-a/

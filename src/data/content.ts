@@ -38,6 +38,16 @@ export const homeContent = {
     kicker: "À la une · Hockey international",
     text: "Belgique – Pays-Bas chez les hommes et chez les femmes, Pays-Bas – Australie : trois matchs de FIH Pro League, le plus haut niveau du hockey mondial, vécus au bord du terrain.",
   },
+  /**
+   * Albums « À la une » montrés en grand juste sous la FIH Pro League, avec leur photo de
+   * couverture ; ils y restent quand de nouveaux matchs arrivent. Chaque ligne = l'adresse
+   * de l'album sans « /albums/ ». Liste vide `[]` = aucun. Un album introuvable ou sans
+   * photos est simplement ignoré.
+   */
+  featuredAlbums: [
+    // Basket, 19/12/2026 (demande du 20/12/2026).
+    "royal-iv-brussels/equipe-a/19-12-2026-royal-iv-brussels-a-amon-jeugd-gentson-a",
+  ],
 };
 
 export const aboutContent = {

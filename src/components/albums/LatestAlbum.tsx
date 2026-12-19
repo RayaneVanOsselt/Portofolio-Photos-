@@ -22,7 +22,8 @@ export function LatestAlbum({ album, label = "Dernier match", priority = false }
       {cover ? (
         <>
           <PhotoImage photo={cover} fill priority={priority} sizes="(min-width: 1776px) 1680px, 100vw" className="aspect-[4/5] w-full sm:aspect-[16/9] md:max-h-[80vh]" />
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(19_20_18/0.55)_0%,transparent_35%,transparent_50%,rgb(19_20_18/0.9)_100%)]" />
+          {/* Sur téléphone (format 4/5), les noms d'équipe occupent la moitié basse : l'ombre y commence plus haut. */}
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(19_20_18/0.55)_0%,transparent_25%,rgb(19_20_18/0.5)_45%,rgb(19_20_18/0.92)_72%)] sm:bg-[linear-gradient(180deg,rgb(19_20_18/0.55)_0%,transparent_35%,transparent_50%,rgb(19_20_18/0.9)_100%)]" />
         </>
       ) : (
         <div aria-hidden className="col-start-1 row-start-1 aspect-[4/5] w-full self-start sm:aspect-[21/9]" />

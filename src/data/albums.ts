@@ -27,7 +27,8 @@
  * « : » ni « / » (interdits sous Windows), pas d'espace en fin de nom.
  *
  * Facultatif : `location` (lieu), `description`, `cover` (fichier de couverture),
- * `featured: true` (album phare, sans effet visible pour l'instant), `match.score`, `match.competition`,
+ * `featured: true` (album phare, sans effet visible : la une de l'accueil se règle dans
+ * src/data/content.ts, `homeContent.featuredAlbums`), `match.score`, `match.competition`,
  * `match.round`, `downloadEnabled`. Rien n'est affiché tant que ce n'est pas renseigné.
  * Le logo de chaque équipe est reconnu automatiquement (voir src/data/clubs.ts).
  *
@@ -535,11 +536,17 @@ export const albumTree: CategoryInput[] = [
         albums: [
           {
             // Feuille de match n° NAHSE21AKF13, samedi 19/12/2026 : Royal IV Brussels A 60 – 72 Amon Jeugd Gentson A.
-            // Créé SANS photos : la page affiche « Photos à venir » jusqu'au dépôt dans le dossier `source`.
+            // 84 photos retouchées (2 048 px, sans date EXIF : date de la feuille de match), déposées le 19/12 dans
+            // « Basket - Royal 4 » à la racine puis rangées ici. Royal IV en noir, Gentson en rouge.
+            // Couverture : IMG_1875, le n° 0 du Royal IV ballon en main entre deux défenseurs de Gentson.
             slug: "19-12-2026-royal-iv-brussels-a-amon-jeugd-gentson-a",
             date: "2026-12-19",
             match: { home: "Royal IV Brussels A", away: "Amon Jeugd Gentson A", score: [60, 72] },
             source: "Royal IV Brussels/Équipe A/2026-12-19 Royal IV Brussels A vs Amon Jeugd Gentson A",
+            cover: "IMG_1875.jpg",
+            // Album phare, comme la Pro League, la finale de rugby et RWDM – Charleroi B. Sa place
+            // « À la une » sur l'accueil (demande du 20/12/2026) se règle dans src/data/content.ts.
+            featured: true,
           },
         ],
       },
