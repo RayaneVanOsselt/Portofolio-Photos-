@@ -14,6 +14,8 @@
 export const selection: string[] = [
   "albums/fih-pro-league/hommes/27-06-2026-belgique-pays-bas-men/belgique/IMG_3620.jpg",
   "albums/fih-pro-league/hommes/27-06-2026-belgique-pays-bas-men/belgique/IMG_3637.jpg",
+  // Basket, 19/12/2026 : lutte au rebond entre Royal IV Brussels et Gentson (aussi sur l'accueil).
+  "albums/royal-iv-brussels/equipe-a/19-12-2026-royal-iv-brussels-a-amon-jeugd-gentson-a/IMG_2073.jpg",
   "albums/rwdm/2026-2027/12-09-2026-rwdm-charleroi-b/IMG_5970.jpg",
   "albums/leopold/messieurs-1/11-10-2026-leopold-h1-racing-h1/IMG_8103-Dupliquer.jpg",
   "albums/daring/dames-1/17-05-2026-daring-d1-rapid-d1/IMG_2187.jpg",
@@ -24,6 +26,7 @@ export const selection: string[] = [
   "albums/louvain-la-neuve/dames-1/04-10-2026-white-star-d1-louvain-la-neuve-d1/IMG_7273-Dupliquer.jpg",
   "albums/leopold/messieurs-1/11-10-2026-leopold-h1-racing-h1/IMG_8174.jpg",
   "albums/fih-pro-league/hommes/27-06-2026-belgique-pays-bas-men/pays-bas/IMG_3628.jpg",
+  "albums/royal-iv-brussels/equipe-a/19-12-2026-royal-iv-brussels-a-amon-jeugd-gentson-a/IMG_1850.jpg",
   "albums/rwdm/2026-2027/12-09-2026-rwdm-charleroi-b/IMG_5794.jpg",
   "albums/rugby/16-05-2026-rugby-final-d1/IMG_2114.jpg",
   "albums/fih-pro-league/hommes/27-06-2026-belgique-pays-bas-men/belgique/IMG_3567.jpg",
@@ -35,6 +38,7 @@ export const selection: string[] = [
   "albums/leopold/messieurs-1/11-10-2026-leopold-h1-racing-h1/IMG_8110.jpg",
   "albums/louvain-la-neuve/dames-1/04-10-2026-white-star-d1-louvain-la-neuve-d1/IMG_7280.jpg",
   "albums/white-star/messieurs-1/04-10-2026-white-star-h1-louvain-la-neuve-h1/IMG_7783.jpg",
+  "albums/royal-iv-brussels/equipe-a/19-12-2026-royal-iv-brussels-a-amon-jeugd-gentson-a/IMG_1844.jpg",
   "albums/fih-pro-league/femmes/28-06-2026-belgique-pays-bas-women/belgique/IMG_3761.jpg",
   "albums/daring/u19b1/19-09-2026-daring-u19b1-taxandria-h1/IMG_6096.jpg",
   "albums/white-star/messieurs-1/04-10-2026-white-star-h1-louvain-la-neuve-h1/IMG_7579.jpg",

@@ -460,7 +460,7 @@ async function walkFiles(dir) {
 
 /** Adresse publique du site (liens du sommaire) : celle de la publication, sinon le domaine du site. */
 const PUBLIC_SITE = /localhost|127\.0\.0\.1/.test(siteConfig.url) ? "https://rayvocaptures0808.be" : siteConfig.url;
-const SPORT_TITLES = { hockey: "Hockey", football: "Football", rugby: "Rugby" };
+const SPORT_TITLES = { hockey: "Hockey", football: "Football", rugby: "Rugby", basketball: "Basket" };
 const GUIDE = join(SOURCE_DIR, "_LISEZ-MOI.md");
 
 /**
