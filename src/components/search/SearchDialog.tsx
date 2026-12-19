@@ -314,7 +314,7 @@ export function SearchDialog({ open, onClose }: Props) {
 
         {/* Pied */}
         <div className="hidden shrink-0 items-center justify-between gap-4 border-t border-line px-6 py-3 t-mono text-ash sm:flex">
-          <span>{trimmed && allResults.length ? `${allResults.length} résultat${allResults.length > 1 ? "s" : ""}` : "Hockey · Rugby · Football"}</span>
+          <span>{trimmed && allResults.length ? `${allResults.length} résultat${allResults.length > 1 ? "s" : ""}` : "Hockey · Rugby · Football · Basket"}</span>
           {trimmed && allResults.length ? (
             <button type="button" onClick={showAll} className="group flex items-center gap-2 text-linen">
               Voir tous les résultats
@@ -400,7 +400,7 @@ function Tile({ entry, id, active, onHover, onSelect }: ItemProps) {
       <span className="relative grid aspect-[4/5] place-items-center bg-ink-soft" style={{ backgroundColor: item.thumb?.logo ? undefined : item.thumb?.color }}>
         {item.thumb?.logo ? (
           <span className="mb-10 grid size-16 place-items-center rounded-full bg-white">
-            <Image src={publicPath(item.thumb.src)} alt="" width={48} height={48} unoptimized className="h-[68%] w-[68%] object-contain" />
+            <Image src={publicPath(item.thumb.src)} alt="" width={48} height={48} unoptimized className="h-[68%] min-h-0 w-[68%] object-contain" />
           </span>
         ) : item.thumb ? (
           <ThumbImage src={item.thumb.src} sizes="(min-width: 640px) 180px, 45vw" className={`object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] ${active ? "scale-105" : ""}`} />

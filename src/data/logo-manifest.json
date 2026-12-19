@@ -1,4 +1,10 @@
 {
+  "canter-schaerbeek": {
+    "src": "/logos/canter-schaerbeek.webp",
+    "png": "/logos/canter-schaerbeek.png",
+    "width": 256,
+    "height": 243
+  },
   "charleroi": {
     "src": "/logos/charleroi.webp",
     "png": "/logos/charleroi.png",
@@ -33,6 +39,12 @@
     "src": "/logos/louvain-la-neuve.webp",
     "png": "/logos/louvain-la-neuve.png",
     "width": 256,
+    "height": 256
+  },
+  "royal-iv-brussels": {
+    "src": "/logos/royal-iv-brussels.webp",
+    "png": "/logos/royal-iv-brussels.png",
+    "width": 131,
     "height": 256
   },
   "rugby": {

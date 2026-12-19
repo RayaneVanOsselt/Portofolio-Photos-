@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/galeries", 0.8, "weekly"),
     page("/hockey", 0.8, "weekly"),
     page("/football", 0.7, "weekly"),
+    page("/basket", 0.7, "weekly"),
     page("/about", 0.7),
     page("/services", 0.7),
     page("/contact", 0.8),

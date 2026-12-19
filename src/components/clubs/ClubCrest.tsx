@@ -38,7 +38,8 @@ export function ClubCrest({ crest, size = 40, alt = "", eager = false, className
         height={crest.height}
         unoptimized
         loading={eager ? "eager" : "lazy"}
-        className="h-[68%] w-[68%] object-contain"
+        // min-h-0 : un logo très haut (Royal IV Brussels, 131 × 256) reste dans la pastille au lieu d'en dépasser.
+        className="h-[68%] min-h-0 w-[68%] object-contain"
       />
     </span>
   );

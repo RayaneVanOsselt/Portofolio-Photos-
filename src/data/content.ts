@@ -22,7 +22,7 @@ export const homeContent = {
      * vraie pour le sport aujourd'hui comme pour les concerts et événements demain.
      */
     title: ["Capturer", "l'intensité.", "*Immortaliser*", "*l'instant.*"],
-    lead: "L'action, l'émotion, le moment décisif : je photographie le hockey, le football et le rugby au bord du terrain, du championnat de Belgique à la FIH Pro League. Chaque match en ligne sous 48 h.",
+    lead: "L'action, l'émotion, le moment décisif : je photographie le hockey, le football, le rugby et le basket au bord du terrain, du championnat de Belgique à la FIH Pro League. Chaque match en ligne sous 48 h.",
     primaryCta: { label: "Voir le portfolio", href: "/selection" },
     secondaryCta: { label: "Discutons de votre projet", href: "/contact" },
     /** Lien discret pour les joueurs, parents et supporters (le bouton « Mes photos » est masqué sur téléphone). */
@@ -43,11 +43,11 @@ export const homeContent = {
 export const aboutContent = {
   portraitId: "site/about/rayane-photographe-sportif-au-bord-du-terrain.jpg",
   /** Spécialités (puces de la page À propos et de l'accueil). */
-  specialties: ["Hockey sur gazon", "Hockey en salle", "Football", "Rugby", "Portraits d'équipe", "Contenus pour clubs"],
+  specialties: ["Hockey sur gazon", "Hockey en salle", "Football", "Rugby", "Basket", "Portraits d'équipe", "Contenus pour clubs"],
   wideId: "albums/rwdm/2026-2027/03-10-2026-union-sg-b-rwdm/IMG_6956.jpg",
   /** Mini-bio (4-5 phrases) : page À propos et accueil. */
   intro:
-    "Je m'appelle Rayane, photographe sportif à Bruxelles et en Brabant wallon. J'adore la photographie de sport : l'intensité d'un duel, la tension avant un corner, la joie d'une équipe qui célèbre ensemble. Hockey, football ou rugby, du championnat de Belgique jusqu'à la FIH Pro League, je photographie chaque match au bord du terrain, au plus près des joueurs. Mon objectif : saisir l'instant qui ne se rejoue pas et le rendre aussi fort que sur le terrain. Chaque rencontre devient un album en ligne sous 48 h, pour que joueurs, clubs et supporters retrouvent leurs plus beaux moments.",
+    "Je m'appelle Rayane, photographe sportif à Bruxelles et en Brabant wallon. J'adore la photographie de sport : l'intensité d'un duel, la tension avant un corner, la joie d'une équipe qui célèbre ensemble. Hockey, football, rugby ou basket, du championnat de Belgique jusqu'à la FIH Pro League, je photographie chaque match au bord du terrain, au plus près des joueurs. Mon objectif : saisir l'instant qui ne se rejoue pas et le rendre aussi fort que sur le terrain. Chaque rencontre devient un album en ligne sous 48 h, pour que joueurs, clubs et supporters retrouvent leurs plus beaux moments.",
   approach: [
     { title: "Ma manière de travailler", body: "[COMMENT VOUS TRAVAILLEZ — préparation, placement au bord du terrain, échanges avec le club.]" },
     { title: "Ma vision", body: "[VOTRE VISION — ce que vous cherchez à montrer dans une image de sport.]" },

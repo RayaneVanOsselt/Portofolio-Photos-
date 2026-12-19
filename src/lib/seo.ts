@@ -15,7 +15,7 @@ const areaPhrase = siteConfig.seo.areaPhrase.trim() || (area ? `à ${area}` : ""
 export const inArea = areaPhrase ? ` ${areaPhrase}` : "";
 
 /** Titre principal du site (page d'accueil). */
-export const homeTitle = `Photographe sportif${inArea} — hockey, rugby & football`;
+export const homeTitle = `Photographe sportif${inArea} — hockey, rugby, football & basket`;
 
 export function sportLabel(category: Category) {
   return disciplineLabel(category);
@@ -121,7 +121,7 @@ export function businessJsonLd() {
     image: absoluteUrl("/opengraph-image.jpg"),
     slogan: siteConfig.tagline,
     founder: { "@type": "Person", name: `${siteConfig.owner.firstName} ${siteConfig.owner.lastName}`, jobTitle: "Photographe sportif" },
-    knowsAbout: ["Photographie sportive", "Photographie événementielle", "Hockey sur gazon", "Hockey en salle", "Football", "Rugby", "Photographie de match", "Portrait d'équipe"],
+    knowsAbout: ["Photographie sportive", "Photographie événementielle", "Hockey sur gazon", "Hockey en salle", "Football", "Rugby", "Basket-ball", "Photographie de match", "Portrait d'équipe"],
     ...(email ? { email } : {}),
     ...(phone ? { telephone: phone } : {}),
     ...(siteConfig.seo.areaServed.length

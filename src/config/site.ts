@@ -23,10 +23,10 @@ export const siteConfig = {
     lastName: "Van Osselt",
   },
   /** Signature affichée sous le nom. */
-  tagline: "Photographe sportif à Bruxelles et en Brabant wallon — Hockey · Rugby · Football",
+  tagline: "Photographe sportif à Bruxelles et en Brabant wallon — Hockey · Rugby · Football · Basket",
   /** Description par défaut (SEO, partage). */
   description:
-    "Photographe sportif à Bruxelles et en Brabant wallon — hockey, rugby et football. Reportages de match, portraits d'équipe et contenus pour clubs, photos en ligne sous 48 h.",
+    "Photographe sportif à Bruxelles et en Brabant wallon — hockey, rugby, football et basket. Reportages de match, portraits d'équipe et contenus pour clubs, photos en ligne sous 48 h.",
   /** Langue du contenu (attribut html lang + Open Graph). */
   locale: "fr_BE",
   language: "fr-BE",
@@ -154,6 +154,7 @@ export const mainNav = [
 export const secondaryNav = [
   { label: "Retrouver mes photos", href: "/galeries" },
   { label: "Football", href: "/football" },
+  { label: "Basket", href: "/basket" },
   { label: "Services", href: "/services" },
 ] as const;
 

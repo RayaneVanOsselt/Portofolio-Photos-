@@ -49,11 +49,11 @@ export function MatchTicket({
         <p className="t-mono text-ash">{disciplineName(album.category)}</p>
       </div>
 
-      {/* Itinéraire */}
+      {/* Itinéraire — jusqu'à 3 lignes par équipe : « Royal Canter Schaerbeek » s'affiche en entier. */}
       <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-6 md:px-7">
         <div className="min-w-0">
           <p className="t-mono text-ash">{match ? "Équipe" : "Catégorie"}</p>
-          <p className="mt-1 line-clamp-2 text-[0.8125rem] leading-tight font-medium tracking-[0.04em] text-linen uppercase">{from}</p>
+          <p className="mt-1 line-clamp-3 text-[0.8125rem] leading-tight font-medium tracking-[0.04em] text-linen uppercase">{from}</p>
         </div>
         <span aria-hidden className="flex items-center gap-1.5 text-flamingo">
           <span className="h-px w-4 bg-line-strong md:w-6" />
@@ -62,7 +62,7 @@ export function MatchTicket({
         </span>
         <div className="min-w-0 text-right">
           <p className="t-mono text-ash">{match ? "Équipe" : "Rubrique"}</p>
-          <p className="mt-1 line-clamp-2 text-[0.8125rem] leading-tight font-medium tracking-[0.04em] text-linen uppercase">{to}</p>
+          <p className="mt-1 line-clamp-3 text-[0.8125rem] leading-tight font-medium tracking-[0.04em] text-linen uppercase">{to}</p>
         </div>
       </div>
 

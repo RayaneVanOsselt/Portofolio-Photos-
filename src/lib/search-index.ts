@@ -15,6 +15,7 @@ const SYNONYMS: [RegExp, string][] = [
   [/\b(men|messieurs|hommes)\b/i, "hommes messieurs men garçons"],
   [/\bu\d{2}/i, "jeunes jeunesse youth"],
   [/\bfootball\b/i, "foot soccer"],
+  [/\bbasket-ball\b/i, "basket basketball"],
   [/\bhockey sur gazon\b/i, "field hockey outdoor"],
   [/\b(hockey en salle|indoor)\b/i, "hockey en salle indoor zaalhockey salle"],
 ];
@@ -112,6 +113,17 @@ export function buildSearchIndex(): SearchItem[] {
       // Les clubs de foot du site (RWDM, Charleroi…), tenus à jour depuis src/data/albums.ts.
       keywords: `football foot soccer matchday archive matchs ${getCategories()
         .filter((c) => c.sport === "football")
+        .flatMap((c) => [c.title, ...clubNames(c.crest), ...c.children.map((child) => child.title)])
+        .join(" ")}`,
+    },
+    {
+      type: "Page",
+      title: "Basket — archive des matchs",
+      href: "/basket",
+      context: "Matchs, clubs, saisons",
+      // Les clubs de basket du site (Royal IV Brussels, Royal Canter Schaerbeek…), tenus à jour depuis src/data/albums.ts.
+      keywords: `basket basketball basket-ball matchday archive matchs ${getCategories()
+        .filter((c) => c.sport === "basketball")
         .flatMap((c) => [c.title, ...clubNames(c.crest), ...c.children.map((child) => child.title)])
         .join(" ")}`,
     },
