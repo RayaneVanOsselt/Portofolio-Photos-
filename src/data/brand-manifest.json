@@ -9,12 +9,22 @@
     "src": "/brand/logo-mark.webp",
     "png": "/brand/logo-mark.png",
     "width": 320,
-    "height": 244
+    "height": 244,
+    "small": {
+      "src": "/brand/logo-mark-160.webp",
+      "width": 160,
+      "height": 122
+    }
   },
   "wordmark": {
     "src": "/brand/logo-wordmark.webp",
     "png": "/brand/logo-wordmark.png",
     "width": 720,
-    "height": 44
+    "height": 44,
+    "small": {
+      "src": "/brand/logo-wordmark-480.webp",
+      "width": 480,
+      "height": 29
+    }
   }
 }

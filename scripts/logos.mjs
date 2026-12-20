@@ -32,6 +32,12 @@ const MANIFEST = join(ROOT, "src", "data", "logo-manifest.json");
 const EXTENSIONS = /\.(png|jpe?g|webp)$/i;
 /** Côté le plus long des fichiers publiés : net jusqu'à ~128 px affichés sur écran Retina. */
 const MAX_SIZE = 256;
+/**
+ * Petite version (96 px) pour les pastilles de 28 à 52 px (menus, cartes d'album, listes) :
+ * le navigateur la choisit d'après la taille affichée (srcset), la grande reste pour les
+ * grandes pastilles et les écrans très denses. 2 à 4 Ko au lieu de 5 à 15 Ko par logo.
+ */
+const SMALL_SIZE = 96;
 /** Écart de couleur toléré pour reconnaître le fond (dégradés, compression JPEG). */
 const BACKGROUND_TOLERANCE = 64;
 /** Les pixels de transition entre le fond et le logo (anticrénelage) sont blanchis aussi. */
@@ -110,17 +116,34 @@ async function optimize(file) {
   const webp = await resized.clone().webp({ quality: 90, effort: 6 }).toBuffer({ resolveWithObject: true });
   await writeFile(join(OUT_DIR, `${id}.webp`), webp.data);
   await resized.clone().png({ palette: true, quality: 90, effort: 10 }).toFile(join(OUT_DIR, `${id}.png`));
+  const small = await sharp(trimmed.data, { raw: { width, height, channels } })
+    .resize({ width: SMALL_SIZE, height: SMALL_SIZE, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 90, effort: 6 })
+    .toBuffer({ resolveWithObject: true });
+  await writeFile(join(OUT_DIR, `${id}-${SMALL_SIZE}.webp`), small.data);
 
-  return { id, knockedOut, entry: { src: `/logos/${id}.webp`, png: `/logos/${id}.png`, width: webp.info.width, height: webp.info.height }, bytes: webp.data.length };
+  return {
+    id,
+    knockedOut,
+    entry: {
+      src: `/logos/${id}.webp`,
+      png: `/logos/${id}.png`,
+      width: webp.info.width,
+      height: webp.info.height,
+      small: { src: `/logos/${id}-${SMALL_SIZE}.webp`, width: small.info.width, height: small.info.height },
+    },
+    bytes: webp.data.length,
+    smallBytes: small.data.length,
+  };
 }
 
 const files = existsSync(SOURCE_DIR) ? (await readdir(SOURCE_DIR)).filter((f) => EXTENSIONS.test(f)).sort() : [];
 await mkdir(OUT_DIR, { recursive: true });
 const manifest = {};
 for (const file of files) {
-  const { id, entry, bytes, knockedOut } = await optimize(file);
+  const { id, entry, bytes, smallBytes, knockedOut } = await optimize(file);
   manifest[id] = entry;
-  console.log(`  · ${id} — ${entry.width}×${entry.height}, ${(bytes / 1024).toFixed(1)} Ko${knockedOut ? " (fond retiré)" : ""}`);
+  console.log(`  · ${id} — ${entry.width}×${entry.height}, ${(bytes / 1024).toFixed(1)} Ko + ${SMALL_SIZE} px ${(smallBytes / 1024).toFixed(1)} Ko${knockedOut ? " (fond retiré)" : ""}`);
 }
 await writeFile(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`✓ ${files.length} logo(s) optimisé(s) → public/logos/ et src/data/logo-manifest.json`);

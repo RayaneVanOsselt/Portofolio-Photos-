@@ -15,7 +15,7 @@
 
 Les versions web (AVIF, WebP, JPEG à télécharger) sont fabriquées automatiquement dans `public/_photos/` : ne pas y toucher.
 
-## Sommaire — 29 albums · 1423 photos
+## Sommaire — 30 albums · 1459 photos
 
 Chaque ligne : le dossier du match → le nombre de photos → l'album sur le site (https://rayvocaptures0808.be).
 
@@ -30,6 +30,7 @@ Chaque ligne : le dossier du match → le nombre de photos → l'album sur le si
 
 **Indoor Season** — dossier `Indoor Season/`
 - Saison 2026-2027
+  - `2026-12-20 Amicale Anderlecht H1 vs Daring H1` — 36 photos → https://rayvocaptures0808.be/albums/hockey-indoor/2026-2027/20-12-2026-amicale-anderlecht-h1-daring-h1/
   - `2026-12-05 Journée indoor` — 76 photos, 2 chapitres → https://rayvocaptures0808.be/albums/hockey-indoor/2026-2027/05-12-2026-journee-indoor/
 
 **Daring** — dossier `Daring/`

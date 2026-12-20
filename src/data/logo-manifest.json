@@ -1,98 +1,189 @@
 {
+  "amicale-anderlecht": {
+    "src": "/logos/amicale-anderlecht.webp",
+    "png": "/logos/amicale-anderlecht.png",
+    "width": 169,
+    "height": 169,
+    "small": {
+      "src": "/logos/amicale-anderlecht-96.webp",
+      "width": 96,
+      "height": 96
+    }
+  },
   "canter-schaerbeek": {
     "src": "/logos/canter-schaerbeek.webp",
     "png": "/logos/canter-schaerbeek.png",
     "width": 256,
-    "height": 243
+    "height": 243,
+    "small": {
+      "src": "/logos/canter-schaerbeek-96.webp",
+      "width": 96,
+      "height": 91
+    }
   },
   "charleroi": {
     "src": "/logos/charleroi.webp",
     "png": "/logos/charleroi.png",
     "width": 195,
-    "height": 256
+    "height": 256,
+    "small": {
+      "src": "/logos/charleroi-96.webp",
+      "width": 73,
+      "height": 96
+    }
   },
   "daring": {
     "src": "/logos/daring.webp",
     "png": "/logos/daring.png",
     "width": 163,
-    "height": 256
+    "height": 256,
+    "small": {
+      "src": "/logos/daring-96.webp",
+      "width": 61,
+      "height": 96
+    }
   },
   "fih-pro-league": {
     "src": "/logos/fih-pro-league.webp",
     "png": "/logos/fih-pro-league.png",
     "width": 152,
-    "height": 180
+    "height": 180,
+    "small": {
+      "src": "/logos/fih-pro-league-96.webp",
+      "width": 81,
+      "height": 96
+    }
   },
   "gantoise": {
     "src": "/logos/gantoise.webp",
     "png": "/logos/gantoise.png",
     "width": 256,
-    "height": 256
+    "height": 256,
+    "small": {
+      "src": "/logos/gantoise-96.webp",
+      "width": 96,
+      "height": 96
+    }
   },
   "gentson": {
     "src": "/logos/gentson.webp",
     "png": "/logos/gentson.png",
     "width": 227,
-    "height": 256
+    "height": 256,
+    "small": {
+      "src": "/logos/gentson-96.webp",
+      "width": 85,
+      "height": 96
+    }
   },
   "leopold": {
     "src": "/logos/leopold.webp",
     "png": "/logos/leopold.png",
     "width": 162,
-    "height": 256
+    "height": 256,
+    "small": {
+      "src": "/logos/leopold-96.webp",
+      "width": 61,
+      "height": 96
+    }
   },
   "louvain-la-neuve": {
     "src": "/logos/louvain-la-neuve.webp",
     "png": "/logos/louvain-la-neuve.png",
     "width": 256,
-    "height": 256
+    "height": 256,
+    "small": {
+      "src": "/logos/louvain-la-neuve-96.webp",
+      "width": 96,
+      "height": 96
+    }
   },
   "royal-iv-brussels": {
     "src": "/logos/royal-iv-brussels.webp",
     "png": "/logos/royal-iv-brussels.png",
     "width": 131,
-    "height": 256
+    "height": 256,
+    "small": {
+      "src": "/logos/royal-iv-brussels-96.webp",
+      "width": 49,
+      "height": 96
+    }
   },
   "rugby": {
     "src": "/logos/rugby.webp",
     "png": "/logos/rugby.png",
     "width": 245,
-    "height": 251
+    "height": 251,
+    "small": {
+      "src": "/logos/rugby-96.webp",
+      "width": 94,
+      "height": 96
+    }
   },
   "rwdm": {
     "src": "/logos/rwdm.webp",
     "png": "/logos/rwdm.png",
     "width": 173,
-    "height": 256
+    "height": 256,
+    "small": {
+      "src": "/logos/rwdm-96.webp",
+      "width": 65,
+      "height": 96
+    }
   },
   "uccle-sport": {
     "src": "/logos/uccle-sport.webp",
     "png": "/logos/uccle-sport.png",
     "width": 207,
-    "height": 256
+    "height": 256,
+    "small": {
+      "src": "/logos/uccle-sport-96.webp",
+      "width": 78,
+      "height": 96
+    }
   },
   "waterloo-ducks": {
     "src": "/logos/waterloo-ducks.webp",
     "png": "/logos/waterloo-ducks.png",
     "width": 256,
-    "height": 163
+    "height": 163,
+    "small": {
+      "src": "/logos/waterloo-ducks-96.webp",
+      "width": 96,
+      "height": 61
+    }
   },
   "white-star": {
     "src": "/logos/white-star.webp",
     "png": "/logos/white-star.png",
     "width": 224,
-    "height": 224
+    "height": 224,
+    "small": {
+      "src": "/logos/white-star-96.webp",
+      "width": 96,
+      "height": 96
+    }
   },
   "woluwe": {
     "src": "/logos/woluwe.webp",
     "png": "/logos/woluwe.png",
     "width": 256,
-    "height": 256
+    "height": 256,
+    "small": {
+      "src": "/logos/woluwe-96.webp",
+      "width": 96,
+      "height": 96
+    }
   },
   "wolvendael": {
     "src": "/logos/wolvendael.webp",
     "png": "/logos/wolvendael.png",
     "width": 256,
-    "height": 223
+    "height": 223,
+    "small": {
+      "src": "/logos/wolvendael-96.webp",
+      "width": 96,
+      "height": 84
+    }
   }
 }

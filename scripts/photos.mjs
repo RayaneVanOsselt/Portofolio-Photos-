@@ -11,8 +11,8 @@
  *   - AFFICHAGE : AVIF en 4 largeurs (320 → 1600 px) + WebP en repli (320 px ;
  *     640 et 1080 px si la galerie n'est pas téléchargeable, sinon c'est le JPEG à
  *     télécharger qui sert de grand repli), sans aucune métadonnée (ni boîtier, ni GPS) ;
- *   - TÉLÉCHARGEMENT (galeries autorisées, voir src/lib/downloads.ts) : JPEG haute
- *     qualité, profil sRGB, auteur et copyright, nom propre
+ *   - TÉLÉCHARGEMENT (galeries autorisées, voir src/lib/downloads.ts) : JPEG 1 600 px
+ *     (côté le plus long), profil sRGB, auteur et copyright, nom propre
  *     (rayvo-captures0808-2026-05-23-daring-h1-namur-h1-07.jpg).
  *
  * Et src/data/photo-manifest.json : dimensions (orientation EXIF corrigée), couleur
@@ -66,9 +66,10 @@ const AVIF = [
   { width: 1600, quality: 57 },
 ];
 /*
- * Pas d'AVIF 2048 px (retiré le 21/11/2026, −120 Mo) : les écrans qui en ont besoin
- * (Retina, très larges) affichent le JPEG à télécharger, déjà publié, même définition
- * et plus fidèle. Même règle côté site (AVIF_MEDIA, src/lib/photo-sources.ts).
+ * Pas d'AVIF 2048 px (retiré le 21/11/2026, −120 Mo). Depuis le 20/12/2026, le JPEG à
+ * télécharger s'arrête lui aussi à 1 600 px : l'AVIF 1 600 est donc la plus grande version
+ * de chaque photo et s'affiche sur tous les écrans, Retina compris (plus léger que le JPEG).
+ * Même règle côté site (avifCapped, src/lib/photo-sources.ts).
  */
 /**
  * Couleurs en 4:2:0, comme le JPEG et presque toutes les photos du web : ~8 % de moins
@@ -94,6 +95,14 @@ const WEBP_MAX_WITH_DOWNLOAD = 320;
  */
 const DOWNLOAD_QUALITY = 78;
 /**
+ * JPEG à télécharger : 1 600 px sur le côté le plus long (au lieu des 2 048 px des fichiers
+ * déposés), choisi par Rayane le 20/12/2026 pour regagner de la place sur GitHub Pages
+ * (≈ 1 Go par site). Largement assez pour Instagram (1 080 px), un téléphone ou un écran ;
+ * la haute définition reste disponible sur demande. Les petites photos (≤ 1 280 px, voir FINE)
+ * ne sont pas concernées.
+ */
+const DOWNLOAD_MAX_SIDE = 1600;
+/**
  * Petites photos (côté le plus long ≤ 1 280 px, ex. un export Lightroom en 1 024 px) :
  * affichées agrandies sur les grands écrans, la moindre perte se voit. Leur AVIF pleine
  * taille et leur JPEG à télécharger sont donc encodés plus finement, couleurs complètes
@@ -102,17 +111,26 @@ const DOWNLOAD_QUALITY = 78;
  * toujours plus léger que l'export d'origine. Les photos en 2 048 px ne sont pas concernées.
  */
 const FINE = { maxSide: 1280, avif: { quality: 72, chroma: "4:4:4" }, download: { quality: 92, chroma: "4:4:4" } };
-const SETTINGS = { avif: { widths: AVIF, chroma: AVIF_CHROMA }, webp: WEBP, download: { quality: DOWNLOAD_QUALITY }, fine: FINE };
-/** GitHub Pages : 1 Go par site publié (photos + vidéos + pages). */
-const SITE_LIMIT = 1024 * 1024 * 1024;
-/** Pages, scripts, images de partage, logos (mesuré : ~35 Mo en octobre 2026). */
-const SITE_OTHER = 40 * 1024 * 1024;
+const SETTINGS = { avif: { widths: AVIF, chroma: AVIF_CHROMA }, webp: WEBP, download: { quality: DOWNLOAD_QUALITY, maxSide: DOWNLOAD_MAX_SIDE }, fine: FINE };
+/**
+ * GitHub Pages : 1 Go par site publié (photos + vidéos + pages), compté sur l'archive envoyée
+ * par la publication (« uploaded artifact size … exceeds the allowed size of 1 GB »). Compté
+ * en Go décimaux par prudence : 1 000 000 000 octets (les rapports affichaient avant des Mio
+ * nommés « Mo », 2,4 % plus petits : la place restante était surestimée d'environ 75 photos).
+ */
+const SITE_LIMIT = 1_000_000_000;
+/**
+ * Pages, scripts, images de partage, logos, tels que GitHub les compte : les pages (≈ 49 Mo)
+ * sont compressées dans l'archive (≈ 8 Mo), les images de partage et logos non (≈ 8 Mo).
+ * Mesuré le 20/12/2026 : archive de la publication 917,1 Mo, estimation 939,7 Mo avec l'album suivant.
+ */
+const SITE_OTHER = 17_000_000;
 /** Avertissement quand il reste moins que l'équivalent d'un gros album. */
-const ROOM_WARNING = 100 * 1024 * 1024;
+const ROOM_WARNING = 100_000_000;
 const LARGE_FILE = 6_000_000;
 
 const byName = (a, b) => a.localeCompare(b, "fr", { numeric: true });
-const mb = (bytes) => `${(bytes / 1024 / 1024).toFixed(1)} Mo`;
+const mb = (bytes) => `${(bytes / 1e6).toFixed(1)} Mo`;
 
 /**
  * Largeurs réellement produites pour une photo : toutes celles inférieures à sa
@@ -370,7 +388,7 @@ async function processPhoto({ full, key, file, download }) {
       stale: fine ? stale.fine : stale.download,
       path: download.path,
       make: (img) =>
-        img
+        (fine ? img : img.resize({ width: DOWNLOAD_MAX_SIDE, height: DOWNLOAD_MAX_SIDE, fit: "inside", withoutEnlargement: true }))
           .jpeg(fine ? { quality: FINE.download.quality, mozjpeg: true, chromaSubsampling: FINE.download.chroma } : { quality: DOWNLOAD_QUALITY, mozjpeg: true })
           .withIccProfile("srgb")
           .withExif({ IFD0: { Artist: siteConfig.name, Copyright: `© ${siteConfig.name}` } }),
@@ -423,8 +441,15 @@ async function processPhoto({ full, key, file, download }) {
     exif: meta.exif,
     hash,
     source: relative(ROOT, full).split(sep).join("/"),
-    ...(download ? { download: { path: download.path, bytes: (await stat(join(OUT_DIR, download.path))).size } } : {}),
+    ...(download ? { download: await downloadEntry(download.path) } : {}),
   };
+}
+
+/** Fiche du fichier à télécharger : taille et dimensions réelles (lues dans l'en-tête, sans décoder l'image). */
+async function downloadEntry(path) {
+  const file = join(OUT_DIR, path);
+  const [{ size }, { width, height }] = await Promise.all([stat(file), sharp(file).metadata()]);
+  return { path, bytes: size, width, height };
 }
 
 /** Exécute les tâches avec `limit` photos traitées en parallèle. */
@@ -610,8 +635,8 @@ console.log(
 // Place restante sur GitHub Pages, en photos : de quoi savoir combien d'albums ajouter encore.
 const perPhoto = stats.photos ? published / stats.photos : 1;
 const room = SITE_LIMIT - published - videoBytes - SITE_OTHER;
-const roomLine = `site ≈ ${mb(published + videoBytes + SITE_OTHER)} sur 1 024 Mo (photos ${mb(published)} + vidéos ${mb(videoBytes)} + pages ~${mb(SITE_OTHER)}) — ${
-  room > 0 ? `place pour ≈ ${Math.floor(room / perPhoto)} photos de plus (${Math.round(perPhoto / 1024)} Ko par photo)` : `limite dépassée de ${mb(-room)}`
+const roomLine = `site ≈ ${mb(published + videoBytes + SITE_OTHER)} sur 1 000 Mo (photos ${mb(published)} + vidéos ${mb(videoBytes)} + pages ~${mb(SITE_OTHER)}) — ${
+  room > 0 ? `place pour ≈ ${Math.floor(room / perPhoto)} photos de plus (${Math.round(perPhoto / 1000)} Ko par photo)` : `limite dépassée de ${mb(-room)}`
 }`;
 console.log(`  ${roomLine}`);
 for (const source of sources) {

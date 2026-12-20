@@ -28,6 +28,13 @@ type Props = {
   /** Identifiant unique sur la page : sert aux liens permanents (#photo-<id>-<n>). */
   id: string;
   items: GalleryItem[];
+  /**
+   * Titre et contexte communs à toutes les photos (album d'un seul match) : donnés une
+   * fois ici plutôt que répétés dans chaque `item`, ce qui allège les données de la page
+   * (une fois par photo, trois fois par page publiée). Un `item` peut toujours les préciser.
+   */
+  title?: string;
+  context?: string;
   /** Libellé accessible de la galerie. */
   label: string;
   /** Les premières images sont prioritaires (galerie en haut de page). */
@@ -78,7 +85,11 @@ function saveView(view: GalleryView) {
 
 const pill = "flex h-10 items-center gap-2 rounded-full px-4 text-[0.8125rem] font-medium transition-colors duration-300";
 
-export function Gallery({ id, items, label, priorityCount = 0, defaultView = "editorial", toolbar = false, download, sections }: Props) {
+export function Gallery({ id, items: entries, title, context, label, priorityCount = 0, defaultView = "editorial", toolbar = false, download, sections }: Props) {
+  const items = useMemo(
+    () => (title || context ? entries.map((item) => ({ ...item, title: item.title ?? title, context: item.context ?? context })) : entries),
+    [entries, title, context],
+  );
   const stored = useSyncExternalStore(subscribeView, readView, () => null);
   const [localView, setLocalView] = useState<GalleryView | null>(null);
   const view = toolbar ? (localView ?? stored ?? defaultView) : defaultView;

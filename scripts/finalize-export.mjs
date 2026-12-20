@@ -16,6 +16,7 @@
 import { existsSync } from "node:fs";
 import { readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
+import { deflateRawSync } from "node:zlib";
 import sharp from "sharp";
 
 const OUT = join(process.cwd(), "out");
@@ -90,10 +91,25 @@ for (const file of await walk(OUT)) {
 // Le site est déjà compilé : GitHub Pages ne doit pas le retraiter avec Jekyll.
 await writeFile(join(OUT, ".nojekyll"), "");
 
-// Poids réellement publié : GitHub Pages limite un site à 1 Go (voir README, « Poids du site »).
-const LIMIT = 1024 * 1024 * 1024;
-const total = (await Promise.all((await walk(OUT)).map((file) => stat(file)))).reduce((sum, s) => sum + s.size, 0);
-const mb = (bytes) => `${(bytes / 1024 / 1024).toFixed(0)} Mo`;
+/*
+ * Poids publié, tel que GitHub le compte : GitHub Pages limite un site à 1 Go, mesuré sur
+ * l'archive envoyée par la publication, où les pages et scripts (texte) sont compressés —
+ * photos et vidéos, déjà compressées, comptent pour leur taille. Estimation vérifiée le
+ * 20/12/2026 à 3 Mo près (archive réelle 917,1 Mo). En Go décimaux, par prudence.
+ */
+const LIMIT = 1_000_000_000;
+const TEXT = /\.(html|txt|js|css|json|xml|svg|webmanifest|map)$/;
+let raw = 0;
+let counted = 0;
+for (const file of await walk(OUT)) {
+  const { size } = await stat(file);
+  raw += size;
+  counted += TEXT.test(file) ? deflateRawSync(await readFile(file), { level: 6 }).length : size;
+}
+const mb = (bytes) => `${(bytes / 1e6).toFixed(0)} Mo`;
 
-console.log(`✓ Export finalisé : ${renamed} image(s) de partage et icône(s) nommées, ${updated} fichier(s) mis à jour, ${pruned} fichier(s) inutiles retirés — site publié : ${mb(total)} sur 1 024 Mo.`);
-if (total > LIMIT) console.warn(`⚠ Le site dépasse la limite de 1 Go de GitHub Pages (${mb(total)}) : la publication risque d'échouer. Voir README, « Poids du site ».`);
+console.log(
+  `✓ Export finalisé : ${renamed} image(s) de partage et icône(s) nommées, ${updated} fichier(s) mis à jour, ${pruned} fichier(s) inutiles retirés — site publié : ≈ ${mb(counted)} sur 1 000 Mo comptés par GitHub (${mb(raw)} décompressé), place ≈ ${mb(Math.max(0, LIMIT - counted))}.`,
+);
+if (counted > LIMIT) console.warn(`⚠ Le site dépasse la limite de 1 Go de GitHub Pages (≈ ${mb(counted)}) : la publication risque d'échouer. Voir README, « Poids du site ».`);
+else if (LIMIT - counted < 100_000_000) console.warn(`⚠ Moins de 100 Mo de place sur GitHub Pages (≈ ${mb(LIMIT - counted)}, environ ${Math.floor((LIMIT - counted) / 450_000)} photos) : voir README, « Poids du site ».`);

@@ -57,10 +57,10 @@ const POSTER = { widths: [480, 960, 1440, 1920], avif: 55, webp: 78, at: 0.33 };
 /** Planche de vignettes : ~100 images au plus, 160 px sur le grand côté. */
 const STORYBOARD = { long: 160, columns: 10, frames: 100, quality: 68 };
 const PIPELINE_VERSION = 1;
-/** GitHub Pages : 1 Go par site (photos + vidéos). Avertissement au-delà. */
-const PUBLISH_WARNING = 900 * 1024 * 1024;
+/** GitHub Pages : 1 Go par site (photos + vidéos), en Go décimaux. Avertissement au-delà de 900 Mo. */
+const PUBLISH_WARNING = 900_000_000;
 
-const mb = (bytes) => `${(bytes / 1024 / 1024).toFixed(1)} Mo`;
+const mb = (bytes) => `${(bytes / 1e6).toFixed(1)} Mo`;
 const nfc = (value) => value.normalize("NFC");
 const even = (n) => Math.max(2, Math.round(n / 2) * 2);
 const keyOf = (...parts) => createHash("sha1").update(JSON.stringify([PIPELINE_VERSION, ...parts])).digest("hex").slice(0, 16);
