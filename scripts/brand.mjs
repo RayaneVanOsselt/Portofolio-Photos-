@@ -33,6 +33,11 @@ const VARIANTS = {
   logo: { width: 720 },
   "logo-mark": { width: 320 },
   "logo-wordmark": { width: 720 },
+  // Petites versions pour l'en-tête de chaque page (srcset) : emblème affiché en 42 à 53 px de
+  // large, nom en 148 à 197 px — nettes jusqu'à un écran ×3 de téléphone. Les grandes restent
+  // pour le rideau d'intro, le pied de page et les écrans plus denses.
+  "logo-mark-160": { width: 160 },
+  "logo-wordmark-480": { width: 480 },
 };
 
 /** Bandes de lignes non vides (y0..y1) et leur étendue horizontale. */
@@ -92,10 +97,14 @@ const box = (b, pad = 2) => {
 const all = bands.reduce(union);
 
 await mkdir(OUT_DIR, { recursive: true });
+const small = async (name, region) => {
+  const { src, width, height } = await write(name, region, image);
+  return { src, width, height };
+};
 const manifest = {
   logo: await write("logo", box(all), image),
-  mark: await write("logo-mark", box(mark), image),
-  wordmark: await write("logo-wordmark", box(wordmark), image),
+  mark: { ...(await write("logo-mark", box(mark), image)), small: await small("logo-mark-160", box(mark)) },
+  wordmark: { ...(await write("logo-wordmark", box(wordmark), image)), small: await small("logo-wordmark-480", box(wordmark)) },
 };
 await writeFile(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
 console.log("✓ logo décliné → public/brand/ et src/data/brand-manifest.json");

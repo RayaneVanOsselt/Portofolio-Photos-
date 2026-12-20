@@ -146,7 +146,9 @@ export function AlbumView({ album, crumbs, video }: { album: Album; crumbs: Crum
             <div className="mt-10 md:mt-14">
               <Gallery
                 id={album.slug}
-                items={album.photos.map((photo) => ({ photo, title: album.title, context: `${categoryContext(category)} · ${formatDate(album.date)}` }))}
+                items={album.photos.map((photo) => ({ photo }))}
+                title={album.title}
+                context={`${categoryContext(category)} · ${formatDate(album.date)}`}
                 label={`Photos — ${album.title}`}
                 toolbar
                 defaultView={count > 24 ? "mosaic" : "editorial"}
@@ -223,7 +225,7 @@ function TeamLine({ name, crest, goals, wait, size }: { name: string; crest: Cre
   return (
     <>
       <span className="anim-fade [--crest:40px] md:[--crest:64px]" style={delay(wait)}>
-        {crest ? <ClubCrest crest={crest} eager /> : <span className="block size-[var(--crest)]" />}
+        {crest ? <ClubCrest crest={crest} eager largest={64} /> : <span className="block size-[var(--crest)]" />}
       </span>
       <span className="line-mask min-w-0">
         <span className="block font-display leading-[0.95] font-extrabold tracking-[-0.02em] break-words text-linen uppercase [font-stretch:125%]" style={{ ...delay(wait), fontSize: size }}>

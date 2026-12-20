@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono, Poppins } from "next/font/google";
+import { JetBrains_Mono, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import { INTRO_SCRIPT, IntroCurtain } from "@/components/effects/IntroCurtain";
 import { FIT_HEADINGS_SCRIPT } from "@/components/effects/FitHeadings";
 import { RevealObserver } from "@/components/effects/RevealObserver";
@@ -21,12 +22,22 @@ const poppins = Poppins({
   display: "swap",
 });
 
-/** Grands titres : Archivo étendu (axe de largeur), proche de la police principale de la charte. */
-const archivo = Archivo({
+/**
+ * Grands titres : Archivo étendu, proche de la police principale de la charte.
+ * Le site ne l'emploie qu'en une seule version — graisse 800, largeur 125 % (vérifié page
+ * par page le 20/12/2026) : ce fichier est exactement cette version, figée par Google Fonts
+ * (Archivo:wdth,wght@125,800, jeu « latin », licence SIL OFL 1.1). 15 Ko au lieu des 90 Ko
+ * de la police variable complète, téléchargés sur chaque page avant l'affichage des titres.
+ * Autre graisse ou largeur un jour : revenir à `Archivo({ subsets: ["latin"], axes: ["wdth"] })`
+ * de next/font/google.
+ */
+const archivo = localFont({
+  src: "./fonts/archivo-expanded-extrabold-latin.woff2",
   variable: "--font-archivo",
-  subsets: ["latin"],
-  axes: ["wdth"],
+  weight: "800",
+  style: "normal",
   display: "swap",
+  declarations: [{ prop: "font-stretch", value: "125%" }],
 });
 
 /** Tampons de section et métadonnées « billet ». */

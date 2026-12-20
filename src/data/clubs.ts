@@ -14,6 +14,10 @@
 import type { ClubInput } from "@/lib/types";
 
 export const clubs = {
+  // Hockey en salle, 20/12/2026 (Amicale Anderlecht H1 – Daring H1). Logo fourni le 20/12 (225 px,
+  // fond bleu marine retiré autour de l'écusson par `npm run logos`). Pas d'alias « Amical » :
+  // « Amical H1 » (Wolvendael, 09/08) est un match amical, pas ce club.
+  "amicale-anderlecht": { name: "Amicale Anderlecht", aliases: ["Amicale Anderlecht Avia", "Amicale"] },
   daring: { name: "Daring" },
   gantoise: { name: "La Gantoise", aliases: ["Gantoise"] },
   leopold: { name: "Léopold", aliases: ["Leopold", "Leo"] },

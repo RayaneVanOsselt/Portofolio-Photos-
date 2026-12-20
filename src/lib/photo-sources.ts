@@ -8,19 +8,22 @@ import type { Photo } from "@/lib/types";
 export const AVIF_WIDTHS = [320, 640, 1080, 1600];
 export const WEBP_WIDTHS = [320, 640, 1080];
 /**
- * L'AVIF s'arrête à 1 600 px (−120 Mo sur le site, voir scripts/photos.mjs). Il suffit aux
- * téléphones et aux écrans ordinaires ; les écrans Retina ou très larges, eux, affichent
- * en grand le JPEG à télécharger : 2 048 px, plus fidèle, simplement un peu plus lourd.
+ * L'AVIF s'arrête à 1 600 px (−120 Mo sur le site, voir scripts/photos.mjs). Tant que le JPEG
+ * à télécharger était plus grand (2 048 px), les écrans Retina ou très larges l'affichaient en
+ * grand à la place (AVIF_MEDIA / LARGE_MEDIA). Depuis le 20/12/2026, le JPEG s'arrête lui aussi
+ * à 1 600 px : l'AVIF, plus léger, s'affiche partout (avifCapped est faux). Les deux media
+ * restent prêts si un jour le JPEG redevient plus grand que l'AVIF.
  * LARGE_MEDIA est exactement le complément d'AVIF_MEDIA.
  */
 export const AVIF_MEDIA = "(max-width: 640px), (max-width: 1760px) and (max-resolution: 1.5dppx)";
 export const LARGE_MEDIA = "(min-width: 641px) and (min-resolution: 1.51dppx), (min-width: 1761px)";
 
-/** L'AVIF s'arrête avant la pleine définition de la photo, et un JPEG pleine définition existe. */
-export const avifCapped = (photo: Pick<Photo, "width" | "download">) => Boolean(photo.download) && photo.width > AVIF_WIDTHS.at(-1)!;
+/** Le JPEG à télécharger est plus large que la plus grande version AVIF : il prend le relais sur les grands écrans. */
+export const avifCapped = (photo: Pick<Photo, "width" | "download">) =>
+  Boolean(photo.download) && photo.download!.width > Math.min(photo.width, AVIF_WIDTHS.at(-1)!);
 /**
  * Photo téléchargeable : WebP 320 px seulement. Au-delà, le repli des navigateurs sans
- * AVIF (~3 % des visiteurs) est le JPEG à télécharger, déjà publié et plus fin (2048 px).
+ * AVIF (~3 % des visiteurs) est le JPEG à télécharger, déjà publié (1 600 px).
  * WebP 640 retirée le 29/11/2026 : −52 Mo sur le site. Même règle dans le script.
  */
 export const WEBP_MAX_WITH_DOWNLOAD = 320;
@@ -63,7 +66,7 @@ export function webpWidths(photo: Source) {
 export function srcSetFor(photo: Source, format: "avif" | "webp") {
   const widths = format === "avif" ? widthsFor(AVIF_WIDTHS, photo.width) : webpWidths(photo);
   const set = widths.map((w) => `${variantUrl(photo.src, w, format)} ${Math.min(w, photo.width)}w`);
-  if (format === "webp" && photo.download && photo.width > WEBP_MAX_WITH_DOWNLOAD) set.push(`${BASE_PATH}${photo.download.url} ${photo.width}w`);
+  if (format === "webp" && photo.download && photo.width > WEBP_MAX_WITH_DOWNLOAD) set.push(`${BASE_PATH}${photo.download.url} ${photo.download.width}w`);
   return set.join(", ");
 }
 

@@ -21,8 +21,8 @@ type ManifestEntry = Omit<Photo, "id" | "credit" | "download"> & {
   hash: string;
   /** Fichier source, depuis la racine du projet (lecture au build uniquement). */
   source: string;
-  /** Fichier à télécharger, dans public/_photos/ (galeries autorisées). */
-  download?: { path: string; bytes: number };
+  /** Fichier à télécharger, dans public/_photos/ (galeries autorisées), et ses dimensions réelles. */
+  download?: { path: string; bytes: number; width: number; height: number };
 };
 const realPhotos = manifest as Record<string, ManifestEntry[]>;
 
@@ -47,7 +47,9 @@ export function getFolderPhotos(folder: string): Photo[] {
       blurDataURL,
       // Boîtier et objectif ne sont jamais publiés (ni affichés, ni dans le code des pages).
       exif: exif ? withoutGear(exif) : undefined,
-      ...(download ? { download: { url: `/_photos/${download.path}`, filename: download.path.split("/").at(-1)!, bytes: download.bytes } } : {}),
+      ...(download
+        ? { download: { url: `/_photos/${download.path}`, filename: download.path.split("/").at(-1)!, bytes: download.bytes, width: download.width, height: download.height } }
+        : {}),
     }));
   }
   return placeholderByFolder[folder] ?? [];

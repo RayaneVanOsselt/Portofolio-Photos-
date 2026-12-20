@@ -38,7 +38,8 @@ const markLoaded = (img: HTMLImageElement | null) => {
 export function PhotoPicture({ photo, sizes, priority = false, eager = false, alt = photo.alt, className, style, draggable, fadeIn = false }: Props) {
   const local = isLocalPhoto(photo.src);
   const avif = local ? srcSetFor(photo, "avif") : undefined;
-  // AVIF limité à 1 600 px : sur écran Retina ou très large, c'est le JPEG pleine définition qui s'affiche.
+  // Seulement si le JPEG à télécharger est plus grand que l'AVIF (plus le cas depuis le 20/12/2026 :
+  // tous deux s'arrêtent à 1 600 px) : les écrans Retina ou très larges afficheraient alors le JPEG.
   const avifMedia = local && avifCapped(photo) ? AVIF_MEDIA : undefined;
   if (priority && avif) {
     preload(largestUrl(photo, "avif"), { as: "image", type: "image/avif", imageSrcSet: avif, imageSizes: sizes, fetchPriority: "high", media: avifMedia });

@@ -174,8 +174,9 @@ export function imageObjectJsonLd(photo: Photo, caption?: string) {
   return {
     "@type": "ImageObject",
     contentUrl: photoUrl(photo),
-    width: photo.width,
-    height: photo.height,
+    // Dimensions du fichier désigné par contentUrl : le JPEG à télécharger (1 600 px) s'il existe.
+    width: photo.download?.width ?? photo.width,
+    height: photo.download?.height ?? photo.height,
     caption: caption ?? photo.alt,
     // Description seulement si elle dit autre chose que la légende (sinon ≈ 100 octets en double par photo et par page).
     ...(caption && caption !== photo.alt ? { description: photo.alt } : {}),

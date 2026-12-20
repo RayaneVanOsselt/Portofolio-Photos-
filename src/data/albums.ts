@@ -137,6 +137,19 @@ export const albumTree: CategoryInput[] = [
         title: "Saison 2026-2027",
         albums: [
           {
+            // Rapport de match n° 27592 (capture du 20/12/2026) : dimanche 20 décembre, 15 h 45,
+            // Amicale Anderlecht H-1 3 – 2 Daring H-1. 38 photos déposées dans « Daring Indoor - Amicale 201226 »
+            // à la racine, dont 2 doublons (IMG_2379-2, IMG_2381-2 : mêmes pixels) retirés → 36 photos
+            // retouchées, 2 048 px, sans date EXIF. Surtout le Daring (en rouge) ; l'Amicale joue en bleu marine.
+            // Couverture : IMG_2490, duel Daring – Amicale devant le but, balle au sol.
+            slug: "20-12-2026-amicale-anderlecht-h1-daring-h1",
+            date: "2026-12-20",
+            match: { home: "Amicale Anderlecht H1", away: "Daring H1", score: [3, 2] },
+            teams: ["Amicale Anderlecht Avia", "indoor", "hockey en salle", "zaalhockey"],
+            source: "Indoor Season/Saison 2026-2027/2026-12-20 Amicale Anderlecht H1 vs Daring H1",
+            cover: "IMG_2490.jpg",
+          },
+          {
             // Dossier déposé « Indoor 06-12-2026 » ; date confirmée par Rayane le 06/12/2026 :
             // samedi 5 décembre (EXIF 13 h 08 → 15 h 20). Chapitres : Royal Uccle Sport face au
             // Royal Racing Club de Bruxelles, puis Royal Léopold Club. Aucune autre équipe à nommer.
@@ -198,6 +211,9 @@ export const albumTree: CategoryInput[] = [
       {
         slug: "messieurs-1",
         title: "Messieurs 1",
+        // Match en salle du 20/12/2026 (photos surtout du Daring) : rangé sous Indoor Season,
+        // montré aussi ici pour qu'on le trouve depuis la page du Daring — sans doubler les photos.
+        include: ["20-12-2026-amicale-anderlecht-h1-daring-h1"],
         albums: [
           {
             slug: "20-09-2026-daring-h1-leo-h1",

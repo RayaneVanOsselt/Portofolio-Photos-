@@ -19,7 +19,7 @@ export type Photo = {
    * Fichier haute qualité à télécharger (JPEG, nom propre), présent seulement
    * si la galerie autorise le téléchargement. `url` sans le sous-dossier de publication.
    */
-  download?: { url: string; filename: string; bytes: number };
+  download?: { url: string; filename: string; bytes: number; width: number; height: number };
 };
 
 /**
@@ -53,6 +53,8 @@ export type Crest = {
   png: string;
   width: number;
   height: number;
+  /** Petite version (96 px) pour les petites pastilles, choisie par le navigateur (srcset). */
+  small?: { src: string; width: number; height: number };
 };
 
 /* ------------------------------------------------------------- catégories */
