@@ -136,6 +136,38 @@ export const albumTree: CategoryInput[] = [
         slug: "2026-2027",
         title: "Saison 2026-2027",
         albums: [
+          // Trois albums du même dimanche 20/12/2026, déposés le 22/12 (« Amical 201226 », « Leo 201226 »,
+          // « Uccle sport 201226 » à la racine). Titres voulus par Rayane : le club et la date, SANS
+          // l'adversaire (ne pas ajouter de `match`). Photos retouchées, 2 048 px, sans date EXIF.
+          // Ordre de la carte mémoire : Léopold – Uccle Sport (IMG_2516 → 2613), puis l'Amicale (IMG_2654 → 2703).
+          {
+            // 7 photos (IMG_2654 → 2691) : l'Amicale en bleu marine. Couverture : IMG_2675, joueur balle au bâton.
+            slug: "20-12-2026-amicale",
+            date: "2026-12-20",
+            title: "Amicale 20/12/2026",
+            teams: ["Amicale Anderlecht", "Amicale Anderlecht Avia", "indoor", "hockey en salle", "zaalhockey"],
+            source: "Indoor Season/Saison 2026-2027/2026-12-20 Amicale",
+            cover: "IMG_2675.jpg",
+          },
+          {
+            // 33 photos (IMG_2516 → 2703) : le Léopold en rayé rouge et blanc. IMG_2703-Dupliquer est la
+            // version noir et blanc de IMG_2703 (retouche voulue, pas un doublon). Couverture : IMG_2528.
+            slug: "20-12-2026-leopold",
+            date: "2026-12-20",
+            title: "Léopold 20/12/2026",
+            teams: ["Léopold", "Leopold", "Royal Léopold Club", "indoor", "hockey en salle", "zaalhockey"],
+            source: "Indoor Season/Saison 2026-2027/2026-12-20 Léopold",
+            cover: "IMG_2528.jpg",
+          },
+          {
+            // 22 photos (IMG_2522 → 2613) : Uccle Sport en bleu ciel. Couverture : IMG_2559, joueur n° 6 de face.
+            slug: "20-12-2026-uccle-sport",
+            date: "2026-12-20",
+            title: "Uccle Sport 20/12/2026",
+            teams: ["Uccle Sport", "Royal Uccle Sport", "indoor", "hockey en salle", "zaalhockey"],
+            source: "Indoor Season/Saison 2026-2027/2026-12-20 Uccle Sport",
+            cover: "IMG_2559.jpg",
+          },
           {
             // Rapport de match n° 27592 (capture du 20/12/2026) : dimanche 20 décembre, 15 h 45,
             // Amicale Anderlecht H-1 3 – 2 Daring H-1. 38 photos déposées dans « Daring Indoor - Amicale 201226 »
