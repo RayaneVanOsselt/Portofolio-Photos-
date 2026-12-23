@@ -15,7 +15,7 @@
 
 Les versions web (AVIF, WebP, JPEG à télécharger) sont fabriquées automatiquement dans `public/_photos/` : ne pas y toucher.
 
-## Sommaire — 33 albums · 1521 photos
+## Sommaire — 34 albums · 1554 photos
 
 Chaque ligne : le dossier du match → le nombre de photos → l'album sur le site (https://rayvocaptures0808.be).
 
@@ -30,6 +30,7 @@ Chaque ligne : le dossier du match → le nombre de photos → l'album sur le si
 
 **Indoor Season** — dossier `Indoor Season/`
 - Saison 2026-2027
+  - `2026-12-20 Daring vs Uccle Sport` — 33 photos → https://rayvocaptures0808.be/albums/hockey-indoor/2026-2027/20-12-2026-daring-uccle-sport/
   - `2026-12-20 Amicale` — 7 photos → https://rayvocaptures0808.be/albums/hockey-indoor/2026-2027/20-12-2026-amicale/
   - `2026-12-20 Léopold` — 33 photos → https://rayvocaptures0808.be/albums/hockey-indoor/2026-2027/20-12-2026-leopold/
   - `2026-12-20 Uccle Sport` — 22 photos → https://rayvocaptures0808.be/albums/hockey-indoor/2026-2027/20-12-2026-uccle-sport/

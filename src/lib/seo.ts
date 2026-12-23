@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getSocialLinks, siteConfig } from "@/config/site";
 import { services } from "@/data/services";
-import { categoryContext, disciplineLabel, disciplineName } from "@/lib/albums";
+import { categoryContext, disciplineLabel, disciplineName, getCategoryAlbums } from "@/lib/albums";
 import { fallbackPath, isLocalPhoto } from "@/lib/photo-sources";
 import type { Album, Category, Photo, Video } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
@@ -342,7 +342,10 @@ export function categoryTitle(category: Category) {
 export function categorySummary(category: Category) {
   const n = category.albumCount;
   const matches = `${n} match${n > 1 ? "s" : ""} photographié${n > 1 ? "s" : ""}`;
-  const sport = plainText(category.fullTitle).includes(plainText(sportLabel(category))) ? "" : ` en ${sportLabel(category)}`;
+  // Un club peut montrer des matchs sur gazon ET en salle (`include`) : la phrase dit les deux.
+  const labels = new Set(getCategoryAlbums(category).map((album) => sportLabel(album.category)));
+  const label = labels.has("hockey sur gazon") && labels.has("hockey en salle") ? "hockey sur gazon et en salle" : sportLabel(category);
+  const sport = plainText(category.fullTitle).includes(plainText(label)) ? "" : ` en ${label}`;
   const teams = category.children.length ? ` (${category.children.map((c) => c.title).join(" et ")})` : "";
   const photos = category.photoCount ? ` ${category.photoCount} photos en ligne.` : "";
   return `${category.fullTitle} : ${matches}${sport}${teams}.${photos}`;

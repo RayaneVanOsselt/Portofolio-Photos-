@@ -136,6 +136,19 @@ export const albumTree: CategoryInput[] = [
         slug: "2026-2027",
         title: "Saison 2026-2027",
         albums: [
+          {
+            // 33 photos (IMG_2711 → 2794), déposées le 23/12 dans « Daring uccle 201226 » à la racine : dernier match
+            // de la journée. Daring en rouge, Uccle Sport en bleu ciel, noms lus aussi sur le tableau d'affichage.
+            // Score final non fourni (2 – 2 affiché sur IMG_2775, match en cours) : ne pas l'inventer.
+            // Originaux pleine résolution (370 Mo) ramenés à 2 048 px (24 Mo) ; copies sur le Bureau,
+            // « Portofolio Photos - Originaux pleine résolution ». Couverture : IMG_2727, duel des deux équipes.
+            slug: "20-12-2026-daring-uccle-sport",
+            date: "2026-12-20",
+            match: { home: "Daring", away: "Uccle Sport" },
+            teams: ["Royal Uccle Sport", "indoor", "hockey en salle", "zaalhockey"],
+            source: "Indoor Season/Saison 2026-2027/2026-12-20 Daring vs Uccle Sport",
+            cover: "IMG_2727.jpg",
+          },
           // Trois albums du même dimanche 20/12/2026, déposés le 22/12 (« Amical 201226 », « Leo 201226 »,
           // « Uccle sport 201226 » à la racine). Titres voulus par Rayane : le club et la date, SANS
           // l'adversaire (ne pas ajouter de `match`). Photos retouchées, 2 048 px, sans date EXIF.
@@ -243,9 +256,9 @@ export const albumTree: CategoryInput[] = [
       {
         slug: "messieurs-1",
         title: "Messieurs 1",
-        // Match en salle du 20/12/2026 (photos surtout du Daring) : rangé sous Indoor Season,
-        // montré aussi ici pour qu'on le trouve depuis la page du Daring — sans doubler les photos.
-        include: ["20-12-2026-amicale-anderlecht-h1-daring-h1"],
+        // Matchs en salle du 20/12/2026 (photos surtout du Daring, mêmes joueurs) : rangés sous Indoor Season,
+        // montrés aussi ici pour qu'on les trouve depuis la page du Daring — sans doubler les photos.
+        include: ["20-12-2026-daring-uccle-sport", "20-12-2026-amicale-anderlecht-h1-daring-h1"],
         albums: [
           {
             slug: "20-09-2026-daring-h1-leo-h1",
