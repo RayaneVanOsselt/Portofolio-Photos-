@@ -127,10 +127,11 @@ export const albumTree: CategoryInput[] = [
     // Un club peut aussi avoir sa propre équipe indoor : `season: "indoor"` sur sa sous-catégorie.
     slug: "hockey-indoor",
     title: "Indoor Season",
-    kicker: "Hockey · En salle",
+    kicker: "Hockey en salle",
     intro: "Le hockey en salle, l'hiver : un terrain plus petit, un jeu plus rapide, des actions qui s'enchaînent à quelques mètres de l'objectif.",
     sport: "hockey",
     season: "indoor",
+    club: "indoor",
     children: [
       {
         slug: "2026-2027",

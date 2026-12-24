@@ -40,6 +40,8 @@ export const clubs = {
   "fih-pro-league": { name: "FIH Pro League", kind: "competition" },
   // Logo de la catégorie Rugby (menu, pages) : jamais reconnu dans un nom d'équipe.
   rugby: { name: "Rugby", kind: "competition" },
+  // Icône de la catégorie Indoor Season (salle, crosse et balle) : jamais reconnue dans un nom d'équipe.
+  indoor: { name: "Indoor Season", kind: "competition" },
 } satisfies Record<string, ClubInput>;
 
 export type ClubId = keyof typeof clubs;
