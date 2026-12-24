@@ -76,6 +76,17 @@
       "height": 96
     }
   },
+  "indoor": {
+    "src": "/logos/indoor.webp",
+    "png": "/logos/indoor.png",
+    "width": 256,
+    "height": 249,
+    "small": {
+      "src": "/logos/indoor-96.webp",
+      "width": 96,
+      "height": 93
+    }
+  },
   "leopold": {
     "src": "/logos/leopold.webp",
     "png": "/logos/leopold.png",

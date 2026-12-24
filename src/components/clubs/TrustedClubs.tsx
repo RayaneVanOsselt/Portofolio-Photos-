@@ -12,8 +12,8 @@ import type { Category } from "@/lib/types";
  * Générée depuis src/data/albums.ts : un nouveau club apparaît tout seul.
  */
 export function TrustedClubs({ className = "" }: { className?: string }) {
-  // Catégories avec un logo (le logo générique « Rugby » n'est pas un club).
-  const clubs = getCategories().filter((c): c is Category & { crest: NonNullable<Category["crest"]> } => Boolean(c.crest) && c.crest?.id !== "rugby" && c.albumCount > 0);
+  // Catégories avec un logo (les icônes génériques « Rugby » et « Indoor Season » ne sont pas des clubs).
+  const clubs = getCategories().filter((c): c is Category & { crest: NonNullable<Category["crest"]> } => Boolean(c.crest) && c.crest?.id !== "rugby" && c.crest?.id !== "indoor" && c.albumCount > 0);
   if (clubs.length < 3) return null;
   const matches = getAlbums().filter((a) => a.photos.length).length;
 
