@@ -31,7 +31,8 @@ export function useTheater(videos: Video[]) {
   // Lien direct (/videos/#<slug>) : la vidéo s'ouvre, prête à être lancée.
   useEffect(() => {
     const fromHash = () => {
-      const slug = decodeURIComponent(location.hash.slice(1));
+      // Comparaison sans décodage : les slugs sont en ASCII, et une adresse mal formée (« #%E0 ») ferait échouer decodeURIComponent.
+      const slug = location.hash.slice(1);
       const index = videos.findIndex((v) => v.slug === slug);
       if (index >= 0) setOpen({ index, autoPlay: false });
     };

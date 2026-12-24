@@ -105,7 +105,7 @@ export default function MatchesPage() {
                     {m.albums.length} match{m.albums.length > 1 ? "s" : ""}
                   </p>
                 </div>
-                <ul className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+                <ul className="mt-6 grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
                   {m.albums.map((album) => (
                     <li key={album.href} data-reveal>
                       <MatchCard album={album} headingLevel="h4" priority={rank++ < 2} />

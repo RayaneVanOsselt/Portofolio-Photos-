@@ -41,11 +41,11 @@ async function walk(dir) {
 const files = await walk(OUT);
 let renamed = 0;
 for (const file of files) {
-  if (SHARE_ROUTES.some((name) => file.endsWith(`/${name}`))) {
+  if (SHARE_ROUTES.some((name) => file.endsWith(`${sep}${name}`))) {
     await sharp(file).jpeg({ quality: 84, mozjpeg: true }).toFile(`${file}.jpg`);
     await rm(file);
     renamed += 1;
-  } else if (ICON_ROUTES.some((name) => file.endsWith(`/${name}`))) {
+  } else if (ICON_ROUTES.some((name) => file.endsWith(`${sep}${name}`))) {
     await rename(file, `${file}.png`);
     renamed += 1;
   }

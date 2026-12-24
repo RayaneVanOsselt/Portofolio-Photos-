@@ -8,7 +8,7 @@ import { ScrollTop } from "@/components/effects/ScrollTop";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { siteConfig } from "@/config/site";
+import { isDev, siteConfig } from "@/config/site";
 import { getAlbumsNav } from "@/lib/navigation";
 import { businessJsonLd, homeTitle, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
@@ -46,6 +46,26 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
 });
+
+/**
+ * Politique de sécurité du contenu (CSP) : le navigateur refuse tout script, envoi ou cadre
+ * vers un service non listé ici. GitHub Pages ne permet pas d'en-têtes HTTP : elle passe par une balise <meta>.
+ * Nouveau service externe (statistiques, carte, lecteur intégré…) : ajouter son adresse ici, sinon il sera bloqué.
+ * « unsafe-inline » est nécessaire aux scripts que Next.js écrit dans chaque page statique.
+ */
+const videoHost = siteConfig.videoHost ? ` ${new URL(siteConfig.videoHost).origin}` : "";
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self'",
+  `media-src 'self' blob:${videoHost}`,
+  `connect-src 'self' https://api.emailjs.com https://api.web3forms.com${videoHost}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
 
 const { googleSiteVerification, bingSiteVerification } = siteConfig.seo;
 
@@ -89,6 +109,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
+        {/* En production seulement : le serveur de développement a besoin d'eval et de WebSocket. */}
+        {isDev ? null : <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />}
         {/* Active les animations d'apparition uniquement si JavaScript tourne. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {/* Animation d'entrée : décidée avant le premier affichage (une fois par visite). */}

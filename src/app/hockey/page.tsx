@@ -130,7 +130,7 @@ export default function HockeyPage() {
 function SeasonGrid({ categories }: { categories: Category[] }) {
   if (categories.length === 1) return <CategoryCard category={categories[0]} layout="full" headingLevel="h3" />;
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
       {categories.map((category) => (
         <li key={category.href}>
           <CategoryCard category={category} layout="std" headingLevel="h3" />

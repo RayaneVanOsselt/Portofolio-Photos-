@@ -60,7 +60,7 @@ export default function AlbumsPage() {
           Clubs & compétitions
         </SectionStamp>
         {/* Mosaïque : grands formats horizontaux et verticaux mêlés, la FIH Pro League en vedette. */}
-        <ul className="grid grid-flow-row-dense gap-4 sm:grid-cols-2 lg:auto-rows-[clamp(15rem,21vw,22rem)] lg:grid-cols-3 lg:gap-5">
+        <ul className="grid grid-flow-row-dense grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[clamp(15rem,21vw,22rem)] lg:grid-cols-3 lg:gap-5">
           {categories.map((category, i) => (
             // La première tuile (image LCP) s'affiche tout de suite, sans attendre l'animation d'apparition.
             <li key={category.href} className={tileSpan(layouts[i])} data-reveal={i === 0 ? undefined : true} style={{ "--reveal-delay": `${(i % 3) * 70}ms` } as CSSProperties}>

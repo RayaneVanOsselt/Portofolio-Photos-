@@ -47,10 +47,15 @@ function send(req, res, file, status) {
 
 http
   .createServer((req, res) => {
-    let file = path.join(ROOT, decodeURIComponent(req.url.split("?")[0]));
-    if (!file.startsWith(ROOT)) return res.writeHead(403).end();
+    let file;
+    try {
+      file = path.join(ROOT, decodeURIComponent(req.url.split("?")[0]));
+    } catch {
+      return res.writeHead(400).end(); // adresse mal formée
+    }
+    if (file !== ROOT && !file.startsWith(ROOT + path.sep)) return res.writeHead(403).end();
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
     if (!fs.existsSync(file)) return send(req, res, path.join(ROOT, "404.html"), 404);
     send(req, res, file, 200);
   })
-  .listen(PORT, () => console.log(`Site compilé servi sur http://localhost:${PORT}`));
+  .listen(PORT, "localhost", () => console.log(`Site compilé servi sur http://localhost:${PORT}`));

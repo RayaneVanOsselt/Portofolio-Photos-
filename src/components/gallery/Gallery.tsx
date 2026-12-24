@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { Check, Download, GridIcon, Heart, RowsIcon } from "@/components/ui/Icons";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -120,9 +121,17 @@ export function Gallery({ id, items: entries, title, context, label, priorityCou
   const downloadable = Boolean(download) && items.some((item) => item.photo.download);
 
   // Lien permanent : /page/#photo-<id>-3 ouvre directement la 3e photo.
+  // Lien de chapitre (#chapitre-<id>) : un chapitre au-delà du premier lot n'est pas encore
+  // dans la page ; on l'affiche d'abord, puis on y descend.
   useEffect(() => {
     const fromHash = () => {
       hashRead.current = true;
+      const chapter = sections?.find((section) => location.hash === `#chapitre-${section.id}`);
+      if (chapter) {
+        flushSync(() => setShown((s) => Math.max(s, chapter.start + BATCH)));
+        document.getElementById(`chapitre-${chapter.id}`)?.scrollIntoView();
+        return;
+      }
       if (!location.hash.startsWith(hashPrefix)) return;
       const n = Number(location.hash.slice(hashPrefix.length));
       if (Number.isInteger(n) && n >= 1 && n <= items.length) {
@@ -136,7 +145,7 @@ export function Gallery({ id, items: entries, title, context, label, priorityCou
       window.clearTimeout(timer);
       window.removeEventListener("hashchange", fromHash);
     };
-  }, [hashPrefix, items.length]);
+  }, [hashPrefix, items.length, sections]);
 
   // L'adresse suit la photo affichée, sans créer d'entrée d'historique.
   useEffect(() => {

@@ -69,9 +69,14 @@ export function ContactForm({ initialProjectType = "", initialMessage = "" }: { 
       return;
     }
 
-    // Robot probable (champ piège rempli ou envoi instantané) : on simule un succès sans rien envoyer.
-    if (honeypotRef.current?.value || Date.now() - startedAt.current < MIN_FILL_TIME_MS) {
+    // Robot probable (champ piège rempli) : on simule un succès sans rien envoyer.
+    if (honeypotRef.current?.value) {
       setStatus({ kind: "success" });
+      return;
+    }
+    // Envoi instantané : un robot, ou un visiteur au formulaire pré-rempli. Jamais de faux « Message envoyé ».
+    if (Date.now() - startedAt.current < MIN_FILL_TIME_MS) {
+      setStatus({ kind: "error", message: "L'envoi était trop rapide. Patientez quelques secondes, puis réessayez." });
       return;
     }
 

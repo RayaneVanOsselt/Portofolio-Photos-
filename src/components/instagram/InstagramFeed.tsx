@@ -29,9 +29,9 @@ function sources(post: FeedPost) {
   return { src: fallback, srcSet: list.length ? list.map((s) => `${s.mediaUrl} ${s.width}w`).join(", ") : undefined };
 }
 
-/** Posts affichables : un lien et une image (les vidéos passent par leur image d'aperçu). */
+/** Posts affichables : un lien https et une image (les vidéos passent par leur image d'aperçu). */
 export function usablePosts(posts: FeedPost[], count: number) {
-  return posts.filter((post) => post.permalink && sources(post).src).slice(0, count);
+  return posts.filter((post) => post.permalink?.startsWith("https://") && sources(post).src).slice(0, count);
 }
 
 /**
